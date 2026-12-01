@@ -7,6 +7,14 @@
   if (!calm) root.classList.add('js');
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  // When the page has two store doors, a narrow header keeps the one for this
+  // device (style.css, .ios). An iPad can say that it is a Mac. While the App
+  // Store has the iPad app only (data-devices="ipad" on the door, written by
+  // appstore-door.cjs), an iPhone keeps the Google Play door.
+  var appDoor = $('.play.appstore');
+  var isPad = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isPhone = /iPhone|iPod/.test(navigator.userAgent);
+  if (isPad || (isPhone && !(appDoor && appDoor.dataset.devices === 'ipad'))) root.classList.add('ios');
 
   // Masthead: a glass bar once the page has moved.
   var mast = $('[data-masthead]');
@@ -184,63 +192,36 @@
     });
   }
 
-  // Edges / Poster: two real Studio screenshots; the chosen one comes to the front.
-  var studyTabs = $$('[data-study]');
-  if (studyTabs.length) {
-    var studyNote = $('#study-description'), studyShots = $$('.phone-stack img');
-    var notes = {
-      edges: 'Follow the main contours. Use the numbered grid to check where they meet.',
-      poster: 'Group the picture into broad masses. In the app, tap a swatch to outline its areas.'
-    };
-    var selectStudy = function (tab, focus) {
-      studyTabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; });
-      $('#study-panel').setAttribute('aria-labelledby', tab.id);
-      studyNote.textContent = notes[tab.dataset.study];
-      studyShots.forEach(function (img) { img.classList.toggle('front', img.dataset.view === tab.dataset.study); });
-      if (focus) tab.focus();
-    };
-    studyTabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { selectStudy(tab); });
-      tab.addEventListener('keydown', function (e) {
-        if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
-        e.preventDefault();
-        selectStudy(e.key === 'Home' ? studyTabs[0] : e.key === 'End' ? studyTabs[studyTabs.length - 1] : studyTabs[1 - i], true);
-      });
-    });
-    studyShots.forEach(function (img) {
-      img.addEventListener('click', function (e) {
-        if (img.classList.contains('front')) return;
-        e.stopImmediatePropagation();
-        selectStudy(studyTabs.filter(function (t) { return t.dataset.study === img.dataset.view; })[0]);
-      });
-    });
-  }
-
-  // The clip plays, muted, while it is in view; never under reduced motion.
+  // The film (FILM SLOT in index.html) plays when the visitor starts it. It stops
+  // when it leaves the view. On a narrow screen it is the upright cut, in which
+  // the app is large enough to read.
   var film = $('[data-film]');
   if (film) {
-    var filmSeen = false;
-    film.addEventListener('pause', function () { if (filmSeen && !document.hidden) film.dataset.paused = '1'; });
-    film.addEventListener('play', function () { delete film.dataset.paused; });
-    new IntersectionObserver(function (es) {
-      filmSeen = es[0].isIntersecting;
-      if (filmSeen) { if (!calm && !film.dataset.paused) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } }
-      else film.pause();
-    }, { threshold: 0.5 }).observe(film);
+    if (film.dataset.upright && matchMedia('(max-width: 640px)').matches) {
+      film.classList.add('upright');
+      film.poster = film.dataset.uprightPoster;
+      film.width = 720; film.height = 1280;
+      $('source', film).src = film.dataset.upright;
+      film.load();
+    }
+    new IntersectionObserver(function (es) { if (!es[0].isIntersecting) film.pause(); }, { threshold: 0.2 }).observe(film);
     document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
   }
 
-  // Phone screenshots open larger.
+  // App screens open larger. The large file is the picture's data-full (the whole
+  // screen of a detail), or its src.
   var zoom = $('[data-zoom]');
   if (zoom && zoom.showModal) {
-    $$('.phone-stack img, .mixing-shot img').forEach(function (img) {
+    var opener = null;
+    $$('.duo img, .device, .shot img, .mixing-shot img').forEach(function (img) {
       img.tabIndex = 0; img.setAttribute('role', 'button');
       img.setAttribute('aria-label', 'Enlarge: ' + img.alt);
-      function open() { var z = $('img', zoom); z.src = img.src; z.alt = img.alt; zoom.showModal(); }
+      function open() { var z = $('img', zoom); opener = img; z.src = img.dataset.full || img.src; z.alt = img.alt; zoom.showModal(); }
       img.addEventListener('click', open);
       img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-      zoom.addEventListener('close', function () { if (document.activeElement === document.body) img.focus(); });
     });
+    // The focus goes back to the picture that opened the dialog, and the page stays where it is.
+    zoom.addEventListener('close', function () { if (opener && document.activeElement === document.body) opener.focus({ preventScroll: true }); });
     zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
   }
 })();

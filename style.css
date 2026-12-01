@@ -69,6 +69,22 @@ html:not(.js) .masthead { background: var(--paper); }
 .play-small svg { width: 18px; height: 18px; }
 .play-small small { font-size: 8px; margin-bottom: 3px; }
 .play-light { background: #fbf6fa; color: #221c28; }
+.doors { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.finale .doors { justify-content: center; }
+/* The App Store door. It is not in the page until appstore-door.cjs writes it in
+   (README.md, "The App Store door"). A narrow header keeps one door: the one for
+   the visitor's device. */
+.play.appstore svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.masthead .play.appstore { display: none; }
+.ios .masthead .play.appstore { display: inline-flex; }
+@media (min-width: 1200px) { .masthead .play.appstore { display: inline-flex; } }
+@media (max-width: 1199px) { .ios .masthead .play:not(.appstore) { display: none; } }
+/* On a phone the two doors stay side by side: each is a little smaller. */
+@media (max-width: 640px) {
+  :is(.hero-actions, .doors):has(.appstore) { gap: 14px 10px; }
+  :is(.hero-actions, .doors):has(.appstore) .play:not(.play-small) { gap: 9px; padding: 12px 14px 12px 12px; font-size: 16px; }
+  :is(.hero-actions, .doors):has(.appstore) .play:not(.play-small) svg { width: 21px; height: 21px; }
+}
 
 /* Compare slider (hero, steps, master study) */
 .compare { position: relative; overflow: hidden; border-radius: var(--r-art); aspect-ratio: 3 / 2; --reveal: 50%; touch-action: pan-y; user-select: none; }
@@ -121,41 +137,66 @@ html:not(.js) .masthead { background: var(--paper); }
 .grow-ref .mono { color: var(--muted); }
 .grow-note { position: relative; margin-top: -44px; padding-bottom: 28px; font-size: 12.5px; color: var(--muted); }
 
-/* 4 · Three steps */
-.step-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); counter-reset: step; }
-.step-row li { display: grid; gap: 8px; align-content: start; }
-.step-row figure { position: relative; aspect-ratio: 900 / 1195; border-radius: var(--r-card); overflow: hidden; background: var(--dark); margin-bottom: 14px; }
-.step-row figure > img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-.step-row li:hover figure > img { transform: scale(1.03); }
-.step-row .compare { border-radius: 0; height: 100%; aspect-ratio: auto; }
-.step-row .mono { color: var(--accent); }
-/* Fixed numbers: the container query on each step scopes a CSS counter. */
-.step-row li:nth-child(1) .mono::before { content: "1 · "; }
-.step-row li:nth-child(2) .mono::before { content: "2 · "; }
-.step-row li:nth-child(3) .mono::before { content: "3 · "; }
-.step-row li > p:last-child { color: var(--muted); font-size: 15.5px; }
-.quad > img { filter: brightness(.62); }
-.quad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.quad polygon { fill: #9b8cff26; stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 7 6; }
-.quad i { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; border: 5px solid #6c59c7; box-shadow: 0 4px 12px #0007; }
+/* App screens: one painting question, and beside it the screen that answers it. */
+.tour-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.tour-row.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.tour-row.flip > .tour-copy { order: 2; }
+.tour-copy { display: grid; gap: 16px; justify-items: start; align-content: center; }
+.tour-copy .eyebrow { margin: 0; }
+.tour-copy .mono { color: var(--accent); }
+.tour-copy h2 { font-size: clamp(30px, 3.6vw, 46px); }
+.tour-copy h3 { font: 800 clamp(25px, 2.8vw, 36px)/1.08 var(--sans); letter-spacing: -.03em; }
+.tour-copy p:not([class]) { color: var(--muted); max-width: 44ch; }
+/* The reading that the screen shows, in the app's own words. */
+.readout { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 4px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font: 500 12px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 12px 24px -20px #2e273377; }
+.readout span { color: var(--accent); }
 
-/* 4b · See it in action: the clip in a phone held sideways */
-.film { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+/* How it works: one painting from the easel photo to the comparison, on a phone. */
+.flow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.flow-steps { list-style: none; padding: 0; display: grid; }
+.step { display: grid; gap: 6px; justify-items: start; }
+.step + .step { margin-top: clamp(14px, 1.8vw, 22px); padding-top: clamp(16px, 2vw, 24px); border-top: 1px solid var(--line); }
+.step .mono { color: var(--accent); }
+.step h3 { font: 800 clamp(21px, 2.1vw, 27px)/1.12 var(--sans); letter-spacing: -.025em; }
+.step p:not(.mono) { color: var(--muted); max-width: 44ch; }
+.flow-art { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(8px, 1.8vw, 22px); width: min(100%, 560px); justify-self: center; }
+.flow-art::before { content: ""; position: absolute; z-index: -1; inset: 6% -6% 2%; border-radius: 50%; background: radial-gradient(closest-side, #b9a7ec80, transparent); filter: blur(12px); }
+.flow-art figure { display: grid; gap: 12px; justify-items: center; }
+.flow-art figcaption { color: var(--accent); }
+.flow-arrow { font: 600 24px/1 var(--sans); color: var(--accent); }
+.device { border: 6px solid #17121c; border-radius: clamp(20px, 2.6vw, 30px); background: #17121c; cursor: zoom-in; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 70px -34px #2e2733cc; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.device:hover { transform: translateY(-6px); }
+
+/* A detail of a screen, large enough to read. A click opens the whole screen. */
+.shot { justify-self: center; width: min(100%, 460px); }
+.shot img { width: 100%; border-radius: 22px; cursor: zoom-in; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -34px #2e2733bb; }
+/* The reading continues the three steps: it is on the same painting. */
+.readings { padding-top: 0; }
+
+/* A screen on a tablet with a phone in front, as the app runs on both. */
+.duo { position: relative; container-type: inline-size; width: min(100%, 560px); justify-self: center; padding-bottom: 7%; --bezel: #17121c; }
+.duo::before { content: ""; position: absolute; z-index: -1; inset: 4% -6% 0; border-radius: 50%; background: radial-gradient(closest-side, #b9a7ec80, transparent); filter: blur(12px); }
+.duo img { background: var(--bezel); cursor: zoom-in; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 70px -34px #2e2733cc; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.duo-tablet { width: 74%; border: 9px solid var(--bezel); border: 1.7cqw solid var(--bezel); border-radius: 26px; border-radius: 5cqw; }
+.duo-phone { position: absolute; right: 0; bottom: 0; width: 36%; border: 7px solid var(--bezel); border: 1.3cqw solid var(--bezel); border-radius: 26px; border-radius: 5.4cqw; }
+.duo.flip .duo-tablet { margin-left: auto; }
+.duo.flip .duo-phone { right: auto; left: 0; }
+.duo:hover .duo-phone { transform: translateY(-6px); }
+.dark .duo { --bezel: #100c14; }
+.dark .duo::before { background: radial-gradient(closest-side, #6c59c766, transparent); }
+
+/* The film (FILM SLOT in index.html): a wide film on the page's own porcelain, so its
+   frame is a plain card, not a phone. It plays when the visitor starts it. On a narrow
+   screen site.js gives it the upright cut (.upright), where the app is large enough to read. */
+.film { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .film-copy { display: grid; gap: 18px; }
 .film-copy .eyebrow { margin: 0; }
 .film-copy > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
-.watch-cues { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 14px; counter-reset: cue; }
-.watch-cues li { counter-increment: cue; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; }
-.watch-cues li::before { content: "0" counter(cue); grid-row: span 2; font: 500 11.5px/1.9 var(--mono); letter-spacing: .1em; color: var(--accent); }
-.watch-cues b { font: 700 17px/1.3 var(--sans); letter-spacing: -.01em; }
-.watch-cues span { color: var(--muted); font-size: 15px; }
-.js .watch-cues .reveal:nth-child(2) { transition-delay: .1s; }
-.js .watch-cues .reveal:nth-child(3) { transition-delay: .2s; }
-.film-frame { justify-self: center; width: min(100%, 600px); }
-.handset { position: relative; padding: 9px 12px; border-radius: 34px; background: #17121c; box-shadow: 0 0 0 1.5px #4a3f55, 0 40px 70px -34px #2e2733bb; }
-.handset::before { content: ""; position: absolute; left: 22%; top: -3px; width: 13%; height: 3px; border-radius: 3px 3px 0 0; background: #4a3f55; }
-.handset::after { content: ""; position: absolute; left: 5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #3a3144; }
-.handset video { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--dark); }
+.film-frame { justify-self: center; width: min(100%, 720px); }
+.film-screen { border-radius: 18px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 40px 70px -34px #2e2733bb; }
+.film-screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--paper); }
+.film-frame:has(video.upright) { width: min(100%, 300px); }
+.film-screen video.upright { aspect-ratio: 9 / 16; }
 .film-frame figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 16px; font-size: 13.5px; color: var(--muted); }
 .film-frame .mono { color: var(--accent); }
 
@@ -183,21 +224,8 @@ html:not(.js) .masthead { background: var(--paper); }
 .colour-note h3 { font-size: 16px; }
 .colour-note p { color: var(--muted); font-size: 15px; max-width: 90ch; }
 
-/* 6 · Before you paint: two real Studio screens, the chosen one in front */
-.study { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
-.study-copy { display: grid; gap: 18px; justify-items: start; }
-.study-copy .eyebrow { margin: 0; }
-.study-copy > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
-.tabs { display: flex; gap: 4px; padding: 5px; border: 1.5px solid var(--line); border-radius: 99px; margin-top: 6px; background: var(--surface); }
-.tabs button { border: 0; border-radius: 99px; min-height: 44px; padding: 10px 26px; background: transparent; color: var(--muted); font: 600 15px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s; }
-.tabs button:hover { color: var(--ink); }
-.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.tool-note { font-size: 15.5px; min-height: 3.2em; padding-left: 14px; border-left: 3px solid var(--accent); }
-.phone-stack { position: relative; width: min(100%, 560px); aspect-ratio: 10 / 12; justify-self: center; }
-.phone-stack::before { content: ""; position: absolute; inset: 8% 4% 4% 10%; border-radius: 50%; background: radial-gradient(closest-side, #b9a7ec77, transparent); filter: blur(10px); }
-.phone-stack img { position: absolute; top: 0; left: 6%; width: 52%; border-radius: 30px; border: 8px solid var(--dark); box-shadow: 0 40px 70px -34px #2e2733aa; transform-origin: 50% 90%; transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .5s, left .7s cubic-bezier(.2, .7, .2, 1); transform: translate(74%, 7%) rotate(6deg) scale(.9); filter: brightness(.82) saturate(.8); z-index: 1; cursor: pointer; }
-.phone-stack img.front { transform: rotate(-3deg); filter: none; z-index: 2; cursor: zoom-in; }
-.phone-stack img:not(.front):hover { filter: brightness(.95); }
+/* 6 · Before you paint: the Poster screen */
+.tool-note { font-size: 15.5px; max-width: 44ch; padding-left: 14px; border-left: 3px solid var(--accent); }
 
 /* 7b · How to mix it */
 .mixing { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 6vw, 96px); align-items: center; }
@@ -222,14 +250,16 @@ html:not(.js) .masthead { background: var(--paper); }
 
 /* 7 · Master study */
 .master { padding-block: var(--section); }
-.master-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-.master-grid > div { display: grid; gap: 18px; }
+.master-shelf { padding-top: clamp(56px, 8vw, 112px); }
+.master-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.master-grid > div { display: grid; gap: 18px; justify-items: start; }
 .master-grid .eyebrow { margin: 0; }
 .master-grid p:not(.eyebrow) { color: var(--muted); max-width: 52ch; }
+.master-grid p.mono { color: var(--accent); }
 .stages { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
 .stages img { border-radius: 4px; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
 .stages img:hover { transform: translateY(-6px) scale(1.06); }
-.master figure { max-width: 520px; justify-self: end; width: 100%; }
+.master-grid figure { max-width: 520px; width: 100%; }
 .master .compare { border-radius: 6px; box-shadow: 0 40px 90px -30px #000, 0 0 0 1px #ffffff14; }
 
 /* 8 · Analysis sheets */
@@ -304,8 +334,8 @@ html:not(.js) .masthead { background: var(--paper); }
 /* Reveal on scroll: only when the script is running, and never for reduced motion */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
 .js .reveal.in { opacity: 1; transform: none; }
-.js .step-row .reveal:nth-child(2), .js .sheet-row .reveal:nth-child(2) { transition-delay: .1s; }
-.js .step-row .reveal:nth-child(3), .js .sheet-row .reveal:nth-child(3) { transition-delay: .2s; }
+.js .sheet-row .reveal:nth-child(2) { transition-delay: .1s; }
+.js .sheet-row .reveal:nth-child(3) { transition-delay: .2s; }
 
 @media (max-width: 1000px) {
   .grow-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -314,8 +344,11 @@ html:not(.js) .masthead { background: var(--paper); }
   .masthead-row { justify-content: space-between; }
 }
 @media (max-width: 900px) {
-  .hero, .lens-grid, .study, .mixing, .film, .master-grid, .pricing, .faq, .privacy { grid-template-columns: minmax(0, 1fr); }
-  .phone-stack { width: min(100%, 420px); }
+  .hero, .lens-grid, .mixing, .film, .flow, .master-grid, .pricing, .faq, .privacy, .tour-row, .tour-row.flip { grid-template-columns: minmax(0, 1fr); }
+  /* One column: the words first, then the screens. */
+  .tour-row.flip > .tour-copy { order: 0; }
+  .duo { width: min(100%, 440px); }
+  .flow-art { width: min(100%, 460px); }
   .mix-art { width: min(100%, 340px); }
   .lens-stage { position: static; }
   /* On a narrow screen the lens names are a row of chips directly over the picture. */
@@ -328,19 +361,19 @@ html:not(.js) .masthead { background: var(--paper); }
   .lens-grid { gap: 18px; }
   .lens-question { display: block; margin-top: 14px; color: var(--muted); font-size: 15px; }
   .lens-foot { margin-top: 10px; }
-  .master figure { justify-self: start; }
-  .step-row, .sheet-row, .outputs { grid-template-columns: minmax(0, 1fr); }
-  .step-row figure { max-width: 420px; }
+  .sheet-row, .outputs { grid-template-columns: minmax(0, 1fr); }
   .sheet img { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .grow-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .grow-copy > p:not(.eyebrow):not(.grow-meta) { display: none; }
+  .grow-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* On a phone the words about the Timeline come after the picture, so the picture and its controls stay together. */
+  .grow-copy { display: contents; }
+  .grow-art { order: 1; }
+  .grow-copy > p:not(.eyebrow):not(.grow-meta) { order: 2; margin-top: 8px; font-size: 15px; }
   .hero { gap: 20px; }
   .hero-copy { display: contents; }
   .hero-copy .eyebrow { order: 1; } .hero h1 { order: 2; } .hero-art { order: 3; } .lede { order: 4; } .hero-actions { order: 5; } .terms { order: 6; }
-  .grow-copy { gap: 10px; }
   .frames { height: min(58vh, 58svh, 600px); }
   .stages { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .wall { grid-template-columns: repeat(4, 1fr); }
@@ -362,8 +395,10 @@ html:not(.js) .masthead { background: var(--paper); }
 html { scrollbar-color: #b9a7ec transparent; }
 
 /* A soft wash of the app's lavender and pink behind the light chapters. */
-.hero, .sheets, .pricing, .film { position: relative; }
-.hero::before, .sheets::before, .pricing::before, .film::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -8% -30vw; }
+.hero, .sheets, .pricing, .film, .readings, .points { position: relative; }
+.hero::before, .sheets::before, .pricing::before, .film::before, .readings::before, .points::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -8% -30vw; }
+.readings::before { inset: 0 -30vw; background: radial-gradient(26% 40% at 22% 46%, #fae6ef 0, transparent 70%); }
+.points::before { inset: 0 -30vw; background: radial-gradient(28% 40% at 80% 52%, #ece4fb 0, transparent 70%); }
 .hero::before { background: radial-gradient(34% 46% at 74% 40%, #e6dcfb 0, transparent 70%), radial-gradient(26% 36% at 16% 86%, #fae6ef 0, transparent 70%); }
 .film::before { background: radial-gradient(30% 50% at 72% 50%, #ece4fb 0, transparent 70%); }
 .sheets::before { background: radial-gradient(30% 34% at 14% 38%, #ece4fb 0, transparent 70%), radial-gradient(26% 30% at 88% 44%, #fae6ef 0, transparent 70%); }
@@ -386,10 +421,6 @@ html { scrollbar-color: #b9a7ec transparent; }
 .hero-art { perspective: 1400px; }
 .viewfinder { transition: transform .5s cubic-bezier(.2, .7, .2, 1); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; }
 
-/* One step leads to the next. */
-.step-row li { position: relative; container-type: inline-size; }
-.step-row li:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; top: calc(66.4cqw - 20px); right: calc(var(--gap) / -2 - 20px); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--accent); font: 600 17px/1 var(--sans); box-shadow: 0 8px 20px -8px #2e273388, 0 0 0 1px var(--line); }
-
 /* The three sheets lie like papers on a desk. */
 .sheet:nth-child(1) img { transform: rotate(-1.3deg); }
 .sheet:nth-child(3) img { transform: rotate(1.3deg); }
@@ -411,12 +442,12 @@ html { scrollbar-color: #b9a7ec transparent; }
 @keyframes drift { from { transform: rotate(-4deg) scale(1.12) translateX(-2.5%); } to { transform: rotate(-4deg) scale(1.12) translateX(2.5%); } }
 
 @media (max-width: 900px) {
-  .step-row li:not(:last-child)::after { display: none; }
   .sheet:nth-child(1) img, .sheet:nth-child(3) img { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wall { animation: none; }
   .viewfinder { transform: none; }
+  .duo:hover .duo-phone, .device:hover { transform: none; }
 }
 
 /* ---------- Beauty pass B ---------- */
@@ -434,6 +465,6 @@ html { scrollbar-color: #b9a7ec transparent; }
 .outputs article:hover { border-top-color: var(--accent); }
 .outputs { border-top: 0; padding-top: 0; }
 .js h2.reveal { transition-duration: .9s; }
-.handset { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.film-frame:hover .handset { transform: translateY(-6px) rotate(-.6deg); }
+.film-screen { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.film-frame:hover .film-screen { transform: translateY(-6px); }
 .footer { border-top: 1px solid var(--line); }

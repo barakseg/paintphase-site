@@ -59,7 +59,17 @@
   // Compare sliders. The hero one sweeps once by itself.
   $$('[data-compare]').forEach(function (box) {
     var input = $('input', box);
-    function set(v) { box.style.setProperty('--reveal', v + '%'); }
+    var tagL = $('.tag-l', box), tagR = $('.tag-r', box);
+    // The left label names the picture on the left of the divider, the right label the one on the right.
+    // A label goes when its picture is too narrow to hold it, so it never names the other picture.
+    function set(v) {
+      box.style.setProperty('--reveal', v + '%');
+      if (!box.clientWidth) return;
+      var x = box.clientWidth * v / 100;
+      if (tagL) tagL.classList.toggle('off', tagL.offsetLeft + tagL.offsetWidth + 6 > x);
+      if (tagR) tagR.classList.toggle('off', tagR.offsetLeft - 6 < x);
+    }
+    addEventListener('resize', function () { set(input.value); });
     input.addEventListener('input', function () { box.dataset.touched = '1'; set(input.value); });
     set(input.value);
     if (calm || !box.hasAttribute('data-sweep')) return;
@@ -89,12 +99,12 @@
     var range = $('[data-grow-range]', grow), dots = $('[data-grow-dots]', grow);
     var button = $('[data-grow-play]', grow);
     frames.forEach(function () { dots.appendChild(document.createElement('i')); });
-    var dotEls = $$('i', dots), at = 0, timer = 0;
+    var dotEls = $$('i', dots), at = 0, timer = 0, near = false;
     function show(i) {
       at = i;
       frames.forEach(function (img, k) {
         img.classList.toggle('on', k <= i);
-        if (k <= i + 2) img.loading = 'eager';
+        if (near && k <= i + 2) img.loading = 'eager';
       });
       count.textContent = 'STARRED SNAP ' + (i + 1) + ' OF ' + n;
       date.textContent = frames[i].dataset.date;
@@ -132,6 +142,12 @@
     button.addEventListener('click', function () { manual = true; if (timer) stop(); else play(); });
     range.addEventListener('input', function () { manual = true; stop(); show(+range.value); label(); });
     show(0); label();
+    // The next frames load only when the scene comes near the view.
+    var nearing = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      near = true; nearing.disconnect(); show(at);
+    }, { rootMargin: '600px 0px' });
+    nearing.observe($('[data-grow-frames]', grow));
     new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) return;
       if (timer) stop();
@@ -162,6 +178,7 @@
         img.alt = names[stack.dataset.side] + ', ' + $('b', b).textContent + ' lens';
         img.src = 'assets/art/lens-' + b.dataset.lens + '-' + stack.dataset.side + '.webp';
         if (i === 0) img.className = 'on';
+        else img.setAttribute('aria-hidden', 'true');
         stack.appendChild(img);
       });
     });
@@ -177,7 +194,9 @@
       if (q) q.textContent = $('span', b).textContent;
       if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - 24, behavior: calm ? 'auto' : 'smooth' });
       $$('.lens-stack img', stage).forEach(function (img) {
-        img.classList.toggle('on', img.dataset.lens === b.dataset.lens);
+        var on = img.dataset.lens === b.dataset.lens;
+        img.classList.toggle('on', on);
+        if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
       });
       if (focus) b.focus();
     }
@@ -192,30 +211,38 @@
     });
   }
 
-  // The film (FILM SLOT in index.html) plays when the visitor starts it. It stops
-  // when it leaves the view. On a narrow screen it is the upright cut, in which
-  // the app is large enough to read.
+  // The film (FILM SLOT in index.html) is in a closed box. Nothing of it loads until the
+  // visitor opens the box: then it gets one cut and its still, the upright cut on a
+  // narrow screen. It plays when the visitor starts it, and it stops when it leaves the view.
   var film = $('[data-film]');
   if (film) {
-    if (film.dataset.upright && matchMedia('(max-width: 640px)').matches) {
-      film.classList.add('upright');
-      film.poster = film.dataset.uprightPoster;
-      film.width = 720; film.height = 1280;
-      $('source', film).src = film.dataset.upright;
+    var filmBox = film.closest('details'), filmReady = false;
+    var prepare = function () {
+      if (filmReady) return;
+      filmReady = true;
+      var upright = film.dataset.upright && matchMedia('(max-width: 640px)').matches;
+      if (upright) {
+        film.classList.add('upright');
+        film.width = 720; film.height = 1280;
+        $('source', film).src = film.dataset.upright;
+      }
+      film.poster = upright ? film.dataset.uprightPoster : film.dataset.widePoster;
       film.load();
-    }
+    };
+    if (filmBox) filmBox.addEventListener('toggle', function () { if (filmBox.open) prepare(); else film.pause(); });
+    else prepare();
     new IntersectionObserver(function (es) { if (!es[0].isIntersecting) film.pause(); }, { threshold: 0.2 }).observe(film);
     document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
   }
 
   // App screens open larger. The large file is the picture's data-full (the whole
-  // screen of a detail), or its src.
+  // screen of a detail), or its src. data-name gives the screen's short name.
   var zoom = $('[data-zoom]');
   if (zoom && zoom.showModal) {
     var opener = null;
     $$('.duo img, .device, .shot img, .mixing-shot img').forEach(function (img) {
       img.tabIndex = 0; img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+      img.setAttribute('aria-label', 'View full app screen: ' + (img.dataset.name || img.alt));
       function open() { var z = $('img', zoom); opener = img; z.src = img.dataset.full || img.src; z.alt = img.alt; zoom.showModal(); }
       img.addEventListener('click', open);
       img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });

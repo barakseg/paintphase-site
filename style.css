@@ -98,6 +98,9 @@ html:not(.js) .masthead { background: var(--paper); }
 .compare input:focus-visible ~ .compare-knob { outline: 3px solid #fff; outline-offset: 3px; }
 .tag { position: absolute; top: 14px; padding: 6px 11px; border-radius: 99px; background: #000a; color: #fff; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
 .tag-l { left: 14px; } .tag-r { right: 14px; }
+/* A label shows only while its picture is wide enough to hold it (site.js). */
+.tag { transition: opacity .2s; }
+.tag.off { opacity: 0; }
 
 /* 1 · Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 5vw, 72px) clamp(56px, 8vw, 112px); }
@@ -109,6 +112,10 @@ html:not(.js) .masthead { background: var(--paper); }
 .terms .mono { color: var(--accent-deep); font-size: clamp(13.5px, 1.25vw, 16px); font-weight: 500; letter-spacing: .1em; }
 .terms-plain { font: 600 clamp(16px, 1.5vw, 19px)/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); }
 .terms-small { font-size: 13.5px; color: var(--muted); }
+/* The devices sit directly above the store doors. The free line opens the price. */
+.devices { margin: 2px 0 -10px; }
+.terms a.mono { text-decoration: none; }
+.terms a.mono:hover { text-decoration: underline; text-underline-offset: 3px; }
 .viewfinder { background: var(--dark); padding: clamp(8px, 1.3vw, 18px); border-radius: 26px; box-shadow: 0 40px 80px -36px #2e273399, 0 0 0 1px #2e273314; }
 .hero-art figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 14px; font-size: 13.5px; color: var(--muted); }
 .hero-art .mono { color: var(--accent); }
@@ -166,6 +173,22 @@ html:not(.js) .masthead { background: var(--paper); }
 .flow-arrow { font: 600 24px/1 var(--sans); color: var(--accent); }
 .device { border: 6px solid #17121c; border-radius: clamp(20px, 2.6vw, 30px); background: #17121c; cursor: zoom-in; box-shadow: 0 0 0 1px #ffffff1f, 0 40px 70px -34px #2e2733cc; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .device:hover { transform: translateY(-6px); }
+
+/* A box that the visitor opens: Points, the film, How to mix it, the shelf of classic paintings.
+   Each sits directly under the section before it. */
+.more-wrap { padding-bottom: var(--section); }
+.section:has(+ .more-wrap) { padding-bottom: clamp(20px, 3vw, 36px); }
+.more { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: 0 16px 30px -28px #2e273377; }
+.more > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 4px; align-items: center; padding: 18px 22px; border-radius: var(--r-card); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary > * { grid-column: 1; }
+.more > summary .mono { color: var(--accent); }
+.more-title { font: 800 clamp(20px, 2.2vw, 28px)/1.15 var(--sans); letter-spacing: -.02em; }
+.more-title .flask { vertical-align: -2px; }
+.more > summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; color: var(--accent); font: 400 30px/1 var(--sans); }
+.more[open] > summary::after { content: "−"; }
+.more > summary:hover .more-title { color: var(--accent); }
+.more-body { padding: 6px 22px 28px; }
 
 /* A detail of a screen, large enough to read. A click opens the whole screen. */
 .shot { justify-self: center; width: min(100%, 460px); }
@@ -264,6 +287,14 @@ html:not(.js) .masthead { background: var(--paper); }
 
 /* 8 · Analysis sheets */
 .sheet-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+/* One sheet as a card, the other two by title. */
+.sheet-row.one { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; }
+.sheet-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.sheet-links a { display: grid; gap: 4px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); text-decoration: none; }
+.sheet-links b { font: 700 19px/1.25 var(--sans); letter-spacing: -.015em; }
+.sheet-links .mono { color: var(--accent); }
+.sheet-links i { font-style: normal; font-weight: 600; font-size: 15px; color: var(--muted); }
+.sheet-links a:hover i { color: var(--accent); }
 .sheet { display: grid; gap: 6px; text-decoration: none; }
 .sheet img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: var(--r-card); border: 1px solid var(--line); margin-bottom: 12px; box-shadow: 0 24px 48px -28px #2e273377; transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s; }
 .sheet:hover img { transform: translateY(-8px) rotate(-.6deg); box-shadow: 0 40px 60px -28px #2e273399; }
@@ -271,7 +302,7 @@ html:not(.js) .masthead { background: var(--paper); }
 .sheet b { font: 700 21px/1.2 var(--sans); letter-spacing: -.02em; }
 .sheet i { font-style: normal; font-weight: 600; font-size: 15px; color: var(--muted); }
 .sheet:hover i { color: var(--accent); }
-.outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 6vw, 80px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.outputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 6vw, 80px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
 .outputs article { display: grid; gap: 8px; align-content: start; }
 .outputs .mono { color: var(--accent); }
 .outputs p:last-child { color: var(--muted); font-size: 15.5px; }
@@ -356,12 +387,14 @@ html:not(.js) .masthead { background: var(--paper); }
   .lens-tabs::-webkit-scrollbar { display: none; }
   .lens-tabs button { flex: none; padding: 11px 18px; border-radius: 99px; border: 1.5px solid var(--line); }
   .lens-tabs button b { font-size: 15px; }
-  .lens-tabs button span { display: none; }
+  /* The question leaves the chip but stays in its name, for a screen reader. */
+  .lens-tabs { position: relative; } /* holds the hidden questions inside the scrolling row */
+  .lens-tabs button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lens-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #17121c; }
   .lens-grid { gap: 18px; }
   .lens-question { display: block; margin-top: 14px; color: var(--muted); font-size: 15px; }
   .lens-foot { margin-top: 10px; }
-  .sheet-row, .outputs { grid-template-columns: minmax(0, 1fr); }
+  .sheet-row, .sheet-row.one, .outputs { grid-template-columns: minmax(0, 1fr); }
   .sheet img { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 640px) {
@@ -371,9 +404,22 @@ html:not(.js) .masthead { background: var(--paper); }
   .grow-copy { display: contents; }
   .grow-art { order: 1; }
   .grow-copy > p:not(.eyebrow):not(.grow-meta) { order: 2; margin-top: 8px; font-size: 15px; }
-  .hero { gap: 20px; }
+  /* A phone: tighter sections, and the three steps as three numbered lines. */
+  :root { --section: 36px; }
+  .section-top { margin-bottom: 16px; }
+  .hero { gap: 12px; padding-block: 20px 24px; }
+  .devices { margin: 4px 0 -4px; }
+  .flow-steps { counter-reset: step; }
+  .step { counter-increment: step; grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .step::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--accent); font: 800 15px/1 var(--sans); }
+  .step .mono, .step p:not(.mono) { display: none; }
+  .step + .step { margin-top: 10px; padding-top: 10px; }
+  .step h3 { font-size: 18px; }
+  .grow-note { margin-top: 0; padding-block: 14px 26px; }
+  .more > summary { padding: 16px 18px; }
+  .more-body { padding: 4px 18px 24px; }
   .hero-copy { display: contents; }
-  .hero-copy .eyebrow { order: 1; } .hero h1 { order: 2; } .hero-art { order: 3; } .lede { order: 4; } .hero-actions { order: 5; } .terms { order: 6; }
+  .hero-copy .eyebrow { order: 1; } .hero h1 { order: 2; } .lede { order: 3; } .hero-art { order: 4; } .devices { order: 5; } .hero-actions { order: 6; } .terms { order: 7; }
   .frames { height: min(58vh, 58svh, 600px); }
   .stages { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .wall { grid-template-columns: repeat(4, 1fr); }

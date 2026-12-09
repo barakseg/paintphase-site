@@ -184,19 +184,19 @@
     </div>
   </section>
 
-  <!-- 7 · FILM SLOT, closed until the visitor opens it: the short film of 2026-11-29 (python tool/build_film.py
-       --site makes assets/film.mp4, assets/film-upright.mp4 and their two stills; docs/FILM.md). site.js sets the
-       cut (upright at 640 px and narrower) and its still when the box opens; nothing loads before. README.md. -->
+  <!-- 7 · FILM SLOT, closed until the visitor opens it: the short film of 2026-12-09, the upright cut on every
+       screen (python tool/build_film.py --site makes assets/film.mp4 and its still; docs/FILM.md). site.js sets
+       the still when the box opens; nothing loads before. README.md. -->
   <section id="film" class="wrap more-wrap film-more" aria-labelledby="film-title">
     <details class="more" data-film-box>
-      <summary><span class="mono">See it in action · 29 seconds · no sound</span><span class="more-title" id="film-title">A fresh look. Before the next brushstroke.</span></summary>
+      <summary><span class="mono">See it in action · 27 seconds · no sound</span><span class="more-title" id="film-title">A fresh look. Before the next brushstroke.</span></summary>
       <div class="film more-body">
         <div class="film-copy">
           <p>Slide between your painting and its reference. The places where they differ become easier to see.</p>
         </div>
         <figure class="film-frame">
           <div class="film-screen">
-            <video data-film data-wide-poster="assets/film-poster.jpg" data-upright="assets/film-upright.mp4" data-upright-poster="assets/film-upright-poster.jpg" controls muted playsinline preload="none" width="1280" height="720" aria-label="PaintPhase, a short film without sound" aria-describedby="film-caption"><source src="assets/film.mp4" type="video/mp4"><a href="assets/film.mp4">Open the video</a></video>
+            <video data-film data-poster="assets/film-poster.jpg" controls muted playsinline preload="none" width="720" height="1280" aria-label="PaintPhase, a short film without sound" aria-describedby="film-caption"><source src="assets/film.mp4" type="video/mp4"><a href="assets/film.mp4">Open the video</a></video>
           </div>
           <figcaption id="film-caption"><span>A master study after John Singer Sargent, in the app.</span></figcaption>
         </figure>

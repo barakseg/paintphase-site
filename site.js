@@ -212,22 +212,15 @@
   }
 
   // The film (FILM SLOT in index.html) is in a closed box. Nothing of it loads until the
-  // visitor opens the box: then it gets one cut and its still, the upright cut on a
-  // narrow screen. It plays when the visitor starts it, and it stops when it leaves the view.
+  // visitor opens the box: then it gets its still. It plays when the visitor starts it,
+  // and it stops when it leaves the view.
   var film = $('[data-film]');
   if (film) {
     var filmBox = film.closest('details'), filmReady = false;
     var prepare = function () {
       if (filmReady) return;
       filmReady = true;
-      var upright = film.dataset.upright && matchMedia('(max-width: 640px)').matches;
-      if (upright) {
-        film.classList.add('upright');
-        film.width = 720; film.height = 1280;
-        $('source', film).src = film.dataset.upright;
-      }
-      film.poster = upright ? film.dataset.uprightPoster : film.dataset.widePoster;
-      film.load();
+      film.poster = film.dataset.poster;
     };
     if (filmBox) filmBox.addEventListener('toggle', function () { if (filmBox.open) prepare(); else film.pause(); });
     else prepare();

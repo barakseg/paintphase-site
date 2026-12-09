@@ -228,6 +228,15 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
   }
 
+  // A link that names a closed box opens it: with #film the visitor sees the film, not a closed row.
+  function openNamedBox() {
+    var named = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var box = named && named.classList.contains('more-wrap') && $('details.more', named);
+    if (box) box.open = true;
+  }
+  openNamedBox();
+  addEventListener('hashchange', openNamedBox);
+
   // App screens open larger. The large file is the picture's data-full (the whole
   // screen of a detail), or its src. data-name gives the screen's short name.
   var zoom = $('[data-zoom]');

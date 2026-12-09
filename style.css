@@ -208,12 +208,15 @@ html:not(.js) .masthead { background: var(--paper); }
 .dark .duo { --bezel: #100c14; }
 .dark .duo::before { background: radial-gradient(closest-side, #6c59c766, transparent); }
 
-/* The film (FILM SLOT in index.html): the upright cut on every screen, because the app is
-   large enough to read in it. The film has the app's own dark colour, so its frame is a plain
-   card, not a phone. It plays when the visitor starts it. The card stays inside the window. */
+/* The film (FILM SLOT in index.html), directly under the hero: the upright cut on every screen,
+   because the app is large enough to read in it. The film has the app's own dark colour, so its
+   frame is a plain card, not a phone. It plays when the visitor starts it. The card stays inside
+   the window. The hero's own bottom space is the space above it. */
+.hero + .film { padding-top: 0; }
 .film { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .film-copy { display: grid; gap: 18px; }
 .film-copy .eyebrow { margin: 0; }
+.film-copy .eyebrow span { white-space: nowrap; }
 .film-copy > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
 .film-frame { justify-self: center; width: min(100%, 360px, max(220px, (100vh - 190px) * 9 / 16)); }
 .film-screen { border-radius: 18px; overflow: hidden; background: var(--dark); box-shadow: 0 0 0 1px var(--line), 0 40px 70px -34px #2e2733bb; }

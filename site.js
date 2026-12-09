@@ -211,24 +211,15 @@
     });
   }
 
-  // The film (FILM SLOT in index.html) is in a closed box. Nothing of it loads until the
-  // visitor opens the box: then it gets its still. It plays when the visitor starts it,
-  // and it stops when it leaves the view.
+  // The film (FILM SLOT in index.html) plays when the visitor starts it, and it stops when
+  // it leaves the view. Its still is in the page; the film file loads on play.
   var film = $('[data-film]');
   if (film) {
-    var filmBox = film.closest('details'), filmReady = false;
-    var prepare = function () {
-      if (filmReady) return;
-      filmReady = true;
-      film.poster = film.dataset.poster;
-    };
-    if (filmBox) filmBox.addEventListener('toggle', function () { if (filmBox.open) prepare(); else film.pause(); });
-    else prepare();
     new IntersectionObserver(function (es) { if (!es[0].isIntersecting) film.pause(); }, { threshold: 0.2 }).observe(film);
     document.addEventListener('visibilitychange', function () { if (document.hidden) film.pause(); });
   }
 
-  // A link that names a closed box opens it: with #film the visitor sees the film, not a closed row.
+  // A link that names a closed box opens it (#points, #mixing): the visitor sees its content, not a closed row.
   function openNamedBox() {
     var named = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     var box = named && named.classList.contains('more-wrap') && $('details.more', named);

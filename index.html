@@ -87,7 +87,24 @@
     </figure>
   </section>
 
-  <!-- 2 · Three steps on one painting: the Align screen, then the comparison (store screens 07 and 03,
+  <!-- 2 · FILM SLOT, open, directly under the hero: the short film of 2026-12-09, the upright cut on every
+       screen (python tool/build_film.py --site makes assets/film.mp4 and its still; docs/FILM.md). The still
+       is in the page; the film file loads when the visitor starts it. README.md. -->
+  <section id="film" class="wrap section film" aria-labelledby="film-title">
+    <div class="film-copy">
+      <p class="eyebrow">See it in action · <span>27 seconds · no sound</span></p>
+      <h2 id="film-title">A fresh look.<br>Before the next brushstroke.</h2>
+      <p>Slide between your painting and its reference. The places where they differ become easier to see.</p>
+    </div>
+    <figure class="film-frame reveal">
+      <div class="film-screen">
+        <video data-film controls muted playsinline preload="none" poster="assets/film-poster.jpg" width="720" height="1280" aria-label="PaintPhase, a short film without sound" aria-describedby="film-caption"><source src="assets/film.mp4" type="video/mp4"><a href="assets/film.mp4">Open the video</a></video>
+      </div>
+      <figcaption id="film-caption"><span>A master study after John Singer Sargent, in the app.</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 3 · Three steps on one painting: the Align screen, then the comparison (store screens 07 and 03,
        the phone captures). The next section reads a colour on the same painting. -->
   <section id="steps" class="wrap section steps" aria-labelledby="steps-title">
     <div class="section-top"><p class="eyebrow">How it works</p><h2 id="steps-title">Snap. Align. Compare.</h2><p>No tripod and no projector. A photo of the easel is enough.</p></div>
@@ -105,7 +122,7 @@
     </div>
   </section>
 
-  <!-- 3 · One reading, on the same painting (store screen 03). The picture is a detail of the 7-inch tablet
+  <!-- 4 · One reading, on the same painting (store screen 03). The picture is a detail of the 7-inch tablet
        capture, so the card is large enough to read; a click opens the whole screen. -->
   <section id="readings" class="wrap section readings tour-row flip" aria-labelledby="readings-title">
     <div class="tour-copy">
@@ -120,7 +137,7 @@
     </figure>
   </section>
 
-  <!-- 4 · A second reading, closed until the visitor opens it: sample points (store screen 05). The picture is a
+  <!-- 5 · A second reading, closed until the visitor opens it: sample points (store screen 05). The picture is a
        detail of the 10-inch tablet capture, the one capture that reads "2 points out of order". -->
   <section id="points" class="wrap more-wrap points" aria-labelledby="points-title">
     <details class="more">
@@ -138,7 +155,7 @@
     </details>
   </section>
 
-  <!-- 5 · The painting grows (the picture follows the scroll). The Timeline screen (store screen 02)
+  <!-- 6 · The painting grows (the picture follows the scroll). The Timeline screen (store screen 02)
        is not here: this scene shows the Timeline. -->
   <section id="grow" class="grow dark" aria-labelledby="grow-title" data-grow>
     <div class="grow-stage">
@@ -168,7 +185,7 @@
     <p class="wrap grow-note">Website preview made from the six starred snaps of one painting, straightened as the app aligns them.</p>
   </section>
 
-  <!-- 6 · Price: the free projects, the fourth-snap rule and the purchase, with the store doors -->
+  <!-- 7 · Price: the free projects, the fourth-snap rule and the purchase, with the store doors -->
   <section id="pricing" class="wrap section pricing" aria-labelledby="pricing-title">
     <div class="price-free">
       <p class="eyebrow">Every tool, from the start</p>
@@ -182,26 +199,6 @@
       <p>The optional lifetime purchase lets you keep starting new projects. The app shows your local price before you buy.</p>
       <span class="doors"><a class="play" href="https://play.google.com/store/apps/details?id=io.github.barakseg.paintphase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="play appstore" data-devices="all" href="https://apps.apple.com/app/paintphase-painting-reference/id6839973935"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg><span><small>Download on the</small>App Store</span></a></span>
     </div>
-  </section>
-
-  <!-- 7 · FILM SLOT, closed until the visitor opens it: the short film of 2026-12-09, the upright cut on every
-       screen (python tool/build_film.py --site makes assets/film.mp4 and its still; docs/FILM.md). site.js sets
-       the still when the box opens; nothing loads before. README.md. -->
-  <section id="film" class="wrap more-wrap film-more" aria-labelledby="film-title">
-    <details class="more" data-film-box>
-      <summary><span class="mono">See it in action · 27 seconds · no sound</span><span class="more-title" id="film-title">A fresh look. Before the next brushstroke.</span></summary>
-      <div class="film more-body">
-        <div class="film-copy">
-          <p>Slide between your painting and its reference. The places where they differ become easier to see.</p>
-        </div>
-        <figure class="film-frame">
-          <div class="film-screen">
-            <video data-film data-poster="assets/film-poster.jpg" controls muted playsinline preload="none" width="720" height="1280" aria-label="PaintPhase, a short film without sound" aria-describedby="film-caption"><source src="assets/film.mp4" type="video/mp4"><a href="assets/film.mp4">Open the video</a></video>
-          </div>
-          <figcaption id="film-caption"><span>A master study after John Singer Sargent, in the app.</span></figcaption>
-        </figure>
-      </div>
-    </details>
   </section>
 
   <!-- 8 · Lenses -->

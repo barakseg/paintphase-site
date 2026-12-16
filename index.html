@@ -87,18 +87,17 @@
     </figure>
   </section>
 
-  <!-- 2 · FILM SLOT, open, directly under the hero: the short film of 2026-12-09, the upright cut on every
-       screen (python tool/build_film.py --site makes assets/film.mp4 and its still; docs/FILM.md). The still
-       is in the page; the film file loads when the visitor starts it. README.md. -->
+  <!-- 2 · FILM SLOT. V3 B uses the same upright cut on every screen.
+       Load the poster first and the film when the visitor presses play. -->
   <section id="film" class="wrap section film" aria-labelledby="film-title">
     <div class="film-copy">
-      <p class="eyebrow">See it in action · <span>27 seconds · no sound</span></p>
+      <p class="eyebrow">See it in action · <span>26 seconds · with music</span></p>
       <h2 id="film-title">A fresh look.<br>Before the next brushstroke.</h2>
       <p>Slide between your painting and its reference. The places where they differ become easier to see.</p>
     </div>
     <figure class="film-frame reveal">
       <div class="film-screen">
-        <video data-film controls muted playsinline preload="none" poster="assets/film-poster.jpg" width="720" height="1280" aria-label="PaintPhase, a short film without sound" aria-describedby="film-caption"><source src="assets/film.mp4" type="video/mp4"><a href="assets/film.mp4">Open the video</a></video>
+        <video data-film controls playsinline preload="none" poster="assets/film-poster.jpg?v=3b" width="720" height="1280" aria-label="PaintPhase, a 26-second painting comparison with music and on-screen captions" aria-describedby="film-caption"><source src="assets/film.mp4?v=3b" type="video/mp4"><a href="assets/film.mp4?v=3b">Open the video</a></video>
       </div>
       <figcaption id="film-caption"><span>A master study after John Singer Sargent, in the app.</span></figcaption>
     </figure>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to compare your painting with a reference photo | PaintPhase</title>
+  <meta name="description" content="Try a portrait comparison slider, then check the proportions, light and shadow, and edges in your own painting. Learn which difference to fix first.">
+  <link rel="canonical" href="https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to compare your painting with a reference photo">
+  <meta property="og:description" content="Try a portrait comparison slider, then check the proportions, light and shadow, and edges in your own painting. Learn which difference to fix first.">
+  <meta property="og:url" content="https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html">
+  <meta property="og:image" content="https://barakseg.github.io/paintphase-site/assets/og-compare-1200x630.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon-v5-32.png">
+  <style>
+    article{width:min(100% - 40px,820px);margin:auto;padding:32px 0 64px}
+    h1{font-size:clamp(36px,6vw,64px);margin-bottom:22px}
+    h2{font-size:clamp(26px,4vw,36px);margin:40px 0 14px}
+    article p{max-width:64ch;margin:12px 0;line-height:1.6}
+    article p a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+    article .eyebrow{margin-top:48px}
+    figure{margin:28px 0}
+    figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
+    aside{margin-top:48px;border-top:1px solid var(--muted)}
+    .doors{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+  </style>
+</head>
+<body>
+<main><article>
+  <a class="brand" href="./" aria-label="PaintPhase home"><img src="assets/mark.png" width="42" height="42" alt=""><span>Paint<b>Phase</b></span></a>
+  <p class="eyebrow">Studio guide · Portrait painting</p>
+  <h1>How to compare your painting with a <em>reference photo</em></h1>
+  <p>When a portrait looks almost right, it’s tempting to repaint the eyes. Before you do, check the shape of the head. A difference at the jaw can change how far apart the features appear.</p>
+  <figure>
+    <div class="compare" >
+          <img src="assets/art/portrait-reference-1600.webp" srcset="assets/art/portrait-reference-800.webp 800w, assets/art/portrait-reference-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw" width="1600" height="1066" alt="Reference photo: a woman in profile in a pink top, in front of green grass">
+          <img class="compare-top" src="assets/art/portrait-painting-1600.webp" srcset="assets/art/portrait-painting-800.webp 800w, assets/art/portrait-painting-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw" width="1600" height="1066" alt="Oil painting of the same portrait, photographed on the easel and straightened" fetchpriority="high">
+          <span class="tag tag-l">Painting</span><span class="tag tag-r">Reference</span>
+          <input type="range" id="hero-divider" min="0" max="100" value="50" oninput="this.parentElement.style.setProperty('--reveal', this.value + '%')" aria-label="Move the divider between the painting and the reference">
+          <span class="compare-bar"></span><span class="compare-knob" aria-hidden="true">↔</span>
+        </div>
+    <figcaption>Drag the divider across the portrait. Follow the hairline, then the angle from the ear to the chin.</figcaption>
+  </figure>
+  <h2>1. Match the crop and angle</h2>
+  <p>Photograph your painting in even light. Include all four corners of the canvas and keep your camera parallel to it if you can. Crop the reference to the composition you chose. If you cropped out part of the shoulder on purpose, leave it out here too.</p>
+  <p>In PaintPhase, place the four corners on the canvas in Align. Check that the top and bottom edges match before you judge the drawing. If the whole portrait seems to lean, check the photo angle again.</p>
+  <h2>2. Check proportions against a fixed point</h2>
+  <p>Use the corner of the eye as an anchor. Imagine a vertical line through it. Where does that line meet the jaw in each image? Slide the divider back and forth across that spot. If the eye stays still and the jaw jumps, you’ve found a specific distance to check on the canvas.</p>
+  <h2>3. Compare the large shapes of light and shadow</h2>
+  <p>Step back and squint, or try the <a href="./#lenses">Squint and Value lenses</a>. Look at the shadow under the chin. Does it join the shadow on the neck in the reference but break into two patches in your painting? Try connecting those shapes before adding detail.</p>
+  <p>If every light looks too dark, check the lighting on the easel. A phone camera can shift the values of the entire picture. Check the original painting by eye before mixing fresh paint.</p>
+  <h2>4. Choose one edge to change</h2>
+  <p>Compare the outline of the cheek with the edge of the hair. Which one draws your attention first? If a sharp strand of hair pulls your eye away from the face, soften a short section and step back. Keep any differences that serve your painting.</p>
+  <p>Take another photo before making a second change. You can see how individual decisions add up in this <a href="sheets/portrait.html">portrait study in 15 stages</a>.</p>
+  <aside>
+    <h2>Try it on your own painting</h2>
+    <p>Use all of PaintPhase’s tools for your first six projects free. <a href="./#pricing">See how projects are counted</a>.</p>
+    <span class="doors"><a class="play" href="https://play.google.com/store/apps/details?id=io.github.barakseg.paintphase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="play appstore" data-devices="all" href="https://apps.apple.com/app/paintphase-painting-reference/id6839973935"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg><span><small>Download on the</small>App Store</span></a></span>
+    <p><a href="./">Explore PaintPhase</a> · <a href="privacy.html">Privacy</a></p>
+  </aside>
+</article></main>
+</body>
+</html>

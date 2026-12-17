@@ -25,6 +25,7 @@
     aside{margin-top:48px;border-top:1px solid var(--muted)}
     .doors{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
   </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to compare your painting with a reference photo", "description": "Try a portrait comparison slider, then check the proportions, light and shadow, and edges in your own painting. Learn which difference to fix first.", "mainEntityOfPage": "https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html", "image": "https://barakseg.github.io/paintphase-site/assets/art/portrait-painting-1600.webp", "publisher": {"@type": "Organization", "name": "PaintPhase", "url": "https://barakseg.github.io/paintphase-site/"}}</script>
 </head>
 <body>
 <main><article>
@@ -33,11 +34,11 @@
   <h1>How to compare your painting with a <em>reference photo</em></h1>
   <p>When a portrait looks almost right, it’s tempting to repaint the eyes. Before you do, check the shape of the head. A difference at the jaw can change how far apart the features appear.</p>
   <figure>
-    <div class="compare" >
-          <img src="assets/art/portrait-reference-1600.webp" srcset="assets/art/portrait-reference-800.webp 800w, assets/art/portrait-reference-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw" width="1600" height="1066" alt="Reference photo: a woman in profile in a pink top, in front of green grass">
-          <img class="compare-top" src="assets/art/portrait-painting-1600.webp" srcset="assets/art/portrait-painting-800.webp 800w, assets/art/portrait-painting-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw" width="1600" height="1066" alt="Oil painting of the same portrait, photographed on the easel and straightened" fetchpriority="high">
+    <div class="compare">
+          <img src="assets/art/portrait-reference-1600.webp" srcset="assets/art/portrait-reference-800.webp 800w, assets/art/portrait-reference-1600.webp 1600w" sizes="(max-width: 860px) calc(100vw - 40px), 820px" width="1600" height="1066" alt="Reference photo: a woman in profile in a pink top, in front of green grass">
+          <img class="compare-top" src="assets/art/portrait-painting-1600.webp" srcset="assets/art/portrait-painting-800.webp 800w, assets/art/portrait-painting-1600.webp 1600w" sizes="(max-width: 860px) calc(100vw - 40px), 820px" width="1600" height="1066" alt="Oil painting of the same portrait, photographed on the easel and straightened" fetchpriority="high">
           <span class="tag tag-l">Painting</span><span class="tag tag-r">Reference</span>
-          <input type="range" id="hero-divider" min="0" max="100" value="50" oninput="this.parentElement.style.setProperty('--reveal', this.value + '%')" aria-label="Move the divider between the painting and the reference">
+          <input type="range" id="hero-divider" min="0" max="100" value="50" aria-label="Move the divider between the painting and the reference">
           <span class="compare-bar"></span><span class="compare-knob" aria-hidden="true">↔</span>
         </div>
     <figcaption>Drag the divider across the portrait. Follow the hairline, then the angle from the ear to the chin.</figcaption>
@@ -50,6 +51,7 @@
   <h2>3. Compare the large shapes of light and shadow</h2>
   <p>Step back and squint, or try the <a href="./#lenses">Squint and Value lenses</a>. Look at the shadow under the chin. Does it join the shadow on the neck in the reference but break into two patches in your painting? Try connecting those shapes before adding detail.</p>
   <p>If every light looks too dark, check the lighting on the easel. A phone camera can shift the values of the entire picture. Check the original painting by eye before mixing fresh paint.</p>
+  <p><a href="check-values-in-a-painting.html">Try the black-and-white portrait slider to check your values.</a></p>
   <h2>4. Choose one edge to change</h2>
   <p>Compare the outline of the cheek with the edge of the hair. Which one draws your attention first? If a sharp strand of hair pulls your eye away from the face, soften a short section and step back. Keep any differences that serve your painting.</p>
   <p>Take another photo before making a second change. You can see how individual decisions add up in this <a href="sheets/portrait.html">portrait study in 15 stages</a>.</p>
@@ -60,5 +62,17 @@
     <p><a href="./">Explore PaintPhase</a> · <a href="privacy.html">Privacy</a></p>
   </aside>
 </article></main>
+<script>
+  const slider = document.querySelector('.compare input');
+  function reveal() {
+    const panel = slider.parentElement;
+    panel.style.setProperty('--reveal', slider.value + '%');
+    panel.querySelector('.tag-l').classList.toggle('off', slider.value < 32);
+    panel.querySelector('.tag-r').classList.toggle('off', slider.value > 68);
+    slider.setAttribute('aria-valuetext', slider.value + '% painting, ' + (100 - slider.value) + '% reference');
+  }
+  slider.addEventListener('input', reveal);
+  reveal();
+</script>
 </body>
 </html>

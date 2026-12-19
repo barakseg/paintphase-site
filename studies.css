@@ -1,0 +1,56 @@
+/* The study pages keep the paper and the reference at the same scale. */
+.journal { background: radial-gradient(ellipse at 23% 35%, #3c3036, transparent 58%), #201c23; --accent: #c4b8ff; --muted: #c8beca; min-height: 100vh; }
+.journal .wrap { width: min(1100px, 100% - clamp(32px, 8vw, 96px)); }
+.journal-head, .journal-foot, .study-tools, .stage-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.journal-head, .journal-foot { padding-block: 18px; font-size: 14px; }
+.journal-head { border-bottom: 1px solid #ffffff24; }
+.journal-foot { border-top: 1px solid #ffffff24; color: var(--muted); padding-block: 24px; }
+.journal a { text-underline-offset: 4px; text-decoration-color: #ffffff55; }
+.journal a:hover { color: var(--accent); }
+.easel { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto; gap: 32px clamp(40px, 7vw, 96px); padding-block: clamp(32px, 5vh, 72px); }
+.study-title { align-self: end; }
+.study-title .eyebrow { margin-bottom: 8px; }
+.study-title h1 { font: 400 clamp(40px, 4.6vw, 66px)/1.04 Georgia, serif; letter-spacing: -.04em; }
+.study-title p:last-child { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.canvas { grid-area: 1/1/3/2; align-self: center; justify-self: center; width: min(100%, max(400px, 68vh) * (var(--ratio))); }
+.canvas .compare { aspect-ratio: var(--ratio); border-radius: 3px; background: #161418; box-shadow: 0 20px 42px -12px #000a; }
+.canvas.single :is(.compare-knob,.compare-bar,.tag,.compare input) { display: none; }
+.canvas figcaption:not([hidden]) { position: relative; display: flex; padding: 4px; background: #17131ad9; border-radius: 40px; margin: 20px auto 0; width: min(100%, 344px); }
+.journal button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; font: 600 14px var(--sans); min-height: 44px; }
+.canvas button { flex: 1; border-radius: 30px; }
+.canvas button[aria-pressed=true] { background: var(--ink); color: var(--dark); }
+.canvas button[aria-pressed=false]:hover { background: #ffffff18; }
+.study-notes { min-width: 0; }
+.stage-label { color: var(--muted); font: 500 13px var(--mono); }
+.strip { list-style: none; padding: 0; margin-block: 14px 32px; }
+.strip:not(.interactive) img { width: 120px; margin-top: 16px; }
+.strip.interactive { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1vw, 14px); }
+.interactive li p { display: none; }
+.strip a { display: block; border-radius: 3px; }
+.strip img { width: 100%; border-radius: inherit; }
+.strip a:not([aria-current]):not(:hover) img { opacity: .72; }
+.strip a[aria-current] { box-shadow: 0 0 0 3px #211d24, 0 0 0 5px var(--accent); }
+.strip a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.observation { min-height: 175px; }
+.observation .mono { color: var(--accent); }
+.observation h2 { font: 400 30px/1.16 Georgia, serif; letter-spacing: -.02em; margin-block: 8px; }
+.observation p:last-child { line-height: 1.55; color: #e5dfe6; }
+.study-tools { border-top: 1px solid #ffffff24; padding-top: 12px; margin-top: 16px; font-size: 14px; }
+.study-tools button { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.study-notes [role=status] { font-size: 13px; overflow-wrap: anywhere; color: var(--muted); min-height: 22px; }
+@media (max-width: 800px) {
+  .journal .wrap { max-width: 520px; }
+  .journal-head { padding-block: 10px; }
+  .journal-head .brand { font-size: 18px; gap: 6px; }
+  .journal-head .brand img { width: 30px; }
+  .easel { grid-template-columns: 1fr; gap: 20px; padding-block: 22px 10px; }
+  .study-title h1 { font-size: clamp(32px, 9.7vw, 48px); }
+  .study-title .eyebrow { margin-bottom: 4px; }
+  .study-title p:last-child { margin-top: 6px; font-size: 13px; }
+  .canvas { grid-area: auto; width: min(100%, max(330px, 49svh) * (var(--ratio))); }
+  .canvas figcaption:not([hidden]) { margin-top: 14px; }
+  .canvas button { font-size: 13px; }
+  .strip { margin-bottom: 24px; }
+  .observation { min-height: 0; }
+  .journal-foot { display: grid; }
+}

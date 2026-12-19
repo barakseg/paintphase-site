@@ -5,3 +5,6 @@ https://barakseg.github.io/paintphase-site/sheets/portrait.html
 https://barakseg.github.io/paintphase-site/sheets/self-portrait.html
 https://barakseg.github.io/paintphase-site/sheets/leonard-wood-master-study.html
 https://barakseg.github.io/paintphase-site/check-values-in-a-painting.html
+https://barakseg.github.io/paintphase-site/study-repin.html
+https://barakseg.github.io/paintphase-site/study-raeburn.html
+https://barakseg.github.io/paintphase-site/study-sargent.html

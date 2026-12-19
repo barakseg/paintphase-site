@@ -8,3 +8,4 @@ https://barakseg.github.io/paintphase-site/check-values-in-a-painting.html
 https://barakseg.github.io/paintphase-site/study-repin.html
 https://barakseg.github.io/paintphase-site/study-raeburn.html
 https://barakseg.github.io/paintphase-site/study-sargent.html
+https://barakseg.github.io/paintphase-site/study-yaara.html

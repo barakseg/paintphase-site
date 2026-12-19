@@ -10,12 +10,14 @@
   const copy = document.querySelector('[data-copy]');
   const status = document.querySelector('[role=status]');
   const count = document.querySelector('[data-count]');
+  const left = canvas.querySelector('.tag-l');
+  const right = canvas.querySelector('.tag-r');
 
   function updateDivider() {
     const value = Number(slider.value);
     image.setAttribute('aria-hidden', value === 0);
     canvas.querySelector('img').setAttribute('aria-hidden', value === 100);
-    slider.setAttribute('aria-valuetext', value + '% study, ' + (100 - value) + '% original');
+    slider.setAttribute('aria-valuetext', value + '% ' + left.textContent + ', ' + (100 - value) + '% ' + right.textContent);
   }
   function view(value) {
     canvas.classList.toggle('single', value !== 50);

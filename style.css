@@ -277,16 +277,19 @@ html:not(.js) .masthead { background: var(--paper); }
 .master .section-top { max-width: none; margin-bottom: clamp(18px, 3vw, 36px); }
 .master .section-top > p:last-child { max-width: 78ch; margin-top: 8px; }
 .master-shelf { padding-top: clamp(56px, 8vw, 112px); }
-.study-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.study-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
 .study-list a { display: grid; align-content: start; gap: 9px; text-decoration: none; }
 .study-list img { width: 100%; aspect-ratio: 4/5; max-height: max(360px, 48vh); object-fit: cover; object-position: 50% 36%; border-radius: 4px; margin-bottom: 14px; box-shadow: 0 16px 30px -16px #000; transition: transform .3s; }
 .study-list .mono, .study-list h3 span { color: #c5baff; }
-.study-list h3 { font: 400 clamp(24px, 2.4vw, 34px)/1.1 Georgia, serif; letter-spacing: -.025em; }
+.study-list h3 { font: 400 clamp(22px, 2vw, 28px)/1.1 Georgia, serif; letter-spacing: -.025em; }
 .study-list h3 span { display: inline-block; font: 400 .75em var(--sans); }
 .study-list p { color: #d5ccd9; font-size: 16px; }
 .study-list a:hover h3 { color: #c5baff; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .study-list a:hover img { transform: translateY(-5px); }
+}
+@media (max-width: 1040px) {
+  .study-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 }
 @media (max-width: 720px) {
   .study-list { grid-template-columns: minmax(0, 1fr); }

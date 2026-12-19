@@ -89,78 +89,72 @@
     io.observe(box);
   });
 
-  // The painting grows.
+  // Open on the finished portrait. Playback and navigation are always manual.
   var grow = $('[data-grow]');
-  var follow = function () {};
   if (grow) {
     var frames = $$('[data-grow-frames] img', grow);
-    var n = frames.length;
-    var count = $('[data-grow-count]', grow), date = $('[data-grow-date]', grow);
-    var range = $('[data-grow-range]', grow), dots = $('[data-grow-dots]', grow);
-    var button = $('[data-grow-play]', grow);
-    frames.forEach(function () { dots.appendChild(document.createElement('i')); });
-    var dotEls = $$('i', dots), at = 0, timer = 0, near = false;
+    var range = $('[data-grow-range]', grow), button = $('[data-grow-play]', grow);
+    var stops = $$('[data-jump]', grow), current = frames.length - 1, timer = 0;
+    function loadFrame(img) {
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+    }
     function show(i) {
-      at = i;
-      frames.forEach(function (img, k) {
-        img.classList.toggle('on', k <= i);
-        if (near && k <= i + 2) img.loading = 'eager';
+      var img = frames[i];
+      loadFrame(img);
+      frames[current].hidden = true;
+      current = i;
+      img.hidden = false;
+      var label = 'Snap ' + (i + 1) + ' of ' + frames.length;
+      $('[data-grow-count]', grow).textContent = label;
+      $('[data-grow-date]', grow).textContent = img.dataset.date;
+      range.value = i + 1;
+      range.setAttribute('aria-valuetext', label + ', ' + img.dataset.date);
+      stops.forEach(function (stop) {
+        if (+stop.dataset.jump === i + 1) stop.setAttribute('aria-current', 'step');
+        else stop.removeAttribute('aria-current');
       });
-      count.textContent = 'STARRED SNAP ' + (i + 1) + ' OF ' + n;
-      date.textContent = frames[i].dataset.date;
-      dotEls.forEach(function (d, k) { d.classList.toggle('on', k <= i); });
-      range.value = i;
-      range.setAttribute('aria-valuetext', 'Starred snap ' + (i + 1) + ' of ' + n + ', ' + frames[i].dataset.date);
     }
-    function label() {
-      var playing = !!timer;
-      button.textContent = playing ? 'Pause' : (at === n - 1 ? 'Play again' : 'Play');
-      button.setAttribute('aria-pressed', playing);
+    function pause() {
+      clearInterval(timer);
+      timer = 0;
+      button.textContent = 'Play';
     }
-    function stop() { clearInterval(timer); timer = 0; label(); }
     function play() {
-      if (timer) return;
-      if (at === n - 1) show(0);
+      frames.forEach(loadFrame);
+      if (current === frames.length - 1) show(0);
+      button.textContent = 'Pause';
       timer = setInterval(function () {
-        if (at < n - 1) show(at + 1);
-        if (at >= n - 1) stop();
-      }, 900);
-      label();
+        show(current + 1);
+        if (current === frames.length - 1) pause();
+      }, 850);
     }
-    // The picture follows the scroll while it passes through the window. The
-    // page is never held. Play or the slider take over until it leaves view.
-    var growBox = $('[data-grow-frames]', grow), manual = false;
-    follow = function () {
-      if (calm || manual || timer) return;
-      var r = growBox.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      var p = (innerHeight - r.top) / (innerHeight + r.height);
-      var q = Math.max(0, Math.min(1, (p - 0.30) / 0.32));
-      var i = Math.round(q * (n - 1));
-      if (i !== at) { show(i); label(); }
-    };
-    button.addEventListener('click', function () { manual = true; if (timer) stop(); else play(); });
-    range.addEventListener('input', function () { manual = true; stop(); show(+range.value); label(); });
-    show(0); label();
-    // The next frames load only when the scene comes near the view.
-    var nearing = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      near = true; nearing.disconnect(); show(at);
-    }, { rootMargin: '600px 0px' });
-    nearing.observe($('[data-grow-frames]', grow));
-    new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) return;
-      if (timer) stop();
-      manual = false;
-    }).observe(growBox);
-    document.addEventListener('visibilitychange', function () { if (document.hidden && timer) stop(); });
+    button.addEventListener('click', function () { if (timer) pause(); else play(); });
+    range.addEventListener('input', function () { pause(); show(+range.value - 1); });
+    stops.forEach(function (stop) {
+      stop.addEventListener('click', function () { pause(); show(+stop.dataset.jump - 1); });
+    });
+    show(current);
+    $('.grow-player', grow).hidden = false;
+    var nearing = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      nearing.disconnect();
+      frames.forEach(loadFrame);
+    }, { rootMargin: '300px 0px' });
+    nearing.observe(grow);
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) pause();
+    }).observe(grow);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); });
   }
 
   var ticking = false;
   addEventListener('scroll', function () {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; onScrollMast(); follow(); });
+    requestAnimationFrame(function () { ticking = false; onScrollMast(); });
   }, { passive: true });
   onScrollMast();
 

@@ -491,10 +491,11 @@ html:not(.js) .masthead { background: var(--paper); }
   .wall { grid-template-columns: repeat(4, 1fr); }
   .play-small small { display: none; }
 }
-/* Below 331 px the masthead's Play door covered the end of the wordmark. */
+/* Leave room for the store button even with a scrollbar on a narrow screen. */
 @media (max-width: 359px) {
   .masthead-row { gap: 12px; }
-  .masthead .brand { gap: 8px; font-size: 18px; }
+  .masthead .brand { gap: 6px; font-size: 16px; }
+  .masthead .brand img { width: 34px; height: 34px; }
   .play-small { gap: 8px; padding: 9px 12px 9px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

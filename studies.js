@@ -56,7 +56,7 @@
     link.setAttribute('aria-current', 'step');
     image.src = link.href;
     image.alt = title;
-    count.textContent = (index + 1) + ' / ' + links.length;
+    if (count) count.textContent = (index + 1) + ' / ' + links.length;
     note.firstElementChild.textContent = 'Snap ' + link.dataset.snap + ' · ' + link.dataset.date;
     note.querySelector('h2').textContent = title;
     note.lastElementChild.textContent = link.nextElementSibling.textContent;
@@ -74,7 +74,8 @@
     view(fade && Number(link.dataset.snap) <= Number(start) ? 'overlay' : '100');
   }
   links.forEach((link, index) => {
-    link.setAttribute('aria-label', 'Stage ' + (index + 1) + ', ' + link.querySelector('img').alt);
+    const label = start ? 'Snap ' + link.dataset.snap : 'Stage ' + (index + 1);
+    link.setAttribute('aria-label', label + ', ' + link.querySelector('img').alt);
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

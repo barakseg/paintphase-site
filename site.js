@@ -98,13 +98,16 @@
     var demoLabel = $('span', demo), demoPrompt = demoLabel.textContent;
     var range = $('[data-grow-range]', grow), button = $('[data-grow-play]', grow);
     var stops = $$('[data-jump]', grow), current = frames.length - 1, timer = 0;
+    var studyLink = $('[data-grow-study]', grow);
+    var drawingLabel = studyLink && studyLink.textContent;
+    var drawingHash = studyLink && studyLink.hash;
     function loadFrame(img) {
       if (img.dataset.src) {
         img.src = img.dataset.src;
         delete img.dataset.src;
       }
     }
-    function show(i) {
+    function show(i, initial) {
       var img = frames[i];
       loadFrame(img);
       frames[current].hidden = true;
@@ -122,6 +125,14 @@
         if (+stop.dataset.jump === i + 1) stop.setAttribute('aria-current', 'step');
         else stop.removeAttribute('aria-current');
       });
+      // Only the six thumbnail stops have notes in the study.
+      // On first arrival, keep the invitation to inspect the early drawing.
+      if (studyLink && !initial) {
+        var featured = stops.some(function (stop) { return +stop.dataset.jump === i + 1; });
+        studyLink.hash = featured ? '#snap-' + (i + 1) : drawingHash;
+        studyLink.textContent = studyLink.hash === drawingHash
+          ? drawingLabel : 'Explore snap ' + (i + 1) + ' in the study →';
+      }
     }
     function pause() {
       clearInterval(timer);
@@ -157,7 +168,7 @@
     stops.forEach(function (stop) {
       stop.addEventListener('click', function () { pause(); show(+stop.dataset.jump - 1); });
     });
-    show(current);
+    show(current, true);
     $('.grow-player', grow).hidden = false;
     var nearing = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;

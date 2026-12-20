@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to compare your painting with a reference photo | PaintPhase</title>
-  <meta name="description" content="Try a portrait comparison slider, then check the proportions, light and shadow, and edges in your own painting. Learn which difference to fix first.">
+  <meta name="description" content="Check the placement of the features while your portrait is still a sketch. Compare three early stages with the same photo and see what changed before the shadows went in.">
   <link rel="canonical" href="https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How to compare your painting with a reference photo">
-  <meta property="og:description" content="Try a portrait comparison slider, then check the proportions, light and shadow, and edges in your own painting. Learn which difference to fix first.">
+  <meta property="og:description" content="Check the placement of the features while your portrait is still a sketch. Compare three early stages with the same photo and see what changed before the shadows went in.">
   <meta property="og:url" content="https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html">
-  <meta property="og:image" content="https://barakseg.github.io/paintphase-site/assets/og-compare-1200x630.jpg">
+  <meta property="og:image" content="https://barakseg.github.io/paintphase-site/assets/studies/yaara/4.jpg">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="assets/favicon-v5-32.png">
   <style>
@@ -20,59 +20,109 @@
     article p{max-width:64ch;margin:12px 0;line-height:1.6}
     article p a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
     article .eyebrow{margin-top:48px}
-    figure{margin:28px 0}
-    figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
+    figure{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,4vw,44px);align-items:start;margin:32px 0 48px}
+    .compare{aspect-ratio:3/4}
+    @media(min-width:701px){figcaption{padding-top:clamp(0px,calc(25vw - 175px),32px)}}
+    .compare-knob{top:76%}
+    figcaption .mono{color:var(--accent);margin:0 0 8px}
+    figcaption h2{font-size:clamp(26px,3vw,32px);margin:0}
+    figcaption p{font-size:16px}
+    .stages:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 16px}
+    .stages button{font:600 14px/1.3 var(--sans);color:var(--muted);background:none;border:none;padding:0;cursor:pointer}
+    .stages img{width:100%;border-radius:8px;margin-bottom:10px}
+    .stages button:is(:hover,[aria-pressed=true]){color:var(--accent-deep)}
+    .stages button[aria-pressed=true] img{outline:3px solid var(--accent);outline-offset:2px}
+    @media(max-width:700px){
+      article{padding-top:22px}
+      article .eyebrow{margin-top:30px}
+      figure{display:block;max-width:420px;margin:24px auto 36px}
+      figcaption{display:flex;flex-direction:column;margin-top:16px}
+      figcaption .stages{order:-1;margin:4px 0 22px}
+      .stages img{height:clamp(68px,21vw,96px);object-fit:cover;object-position:50% 38%}
+      .stages button{font-size:13px}
+      figcaption p{margin-bottom:0}
+    }
     aside{margin-top:48px;border-top:1px solid var(--muted)}
     .doors{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to compare your painting with a reference photo", "description": "Try a portrait comparison slider, then check the proportions, light and shadow, and edges in your own painting. Learn which difference to fix first.", "mainEntityOfPage": "https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html", "image": "https://barakseg.github.io/paintphase-site/assets/art/portrait-painting-1600.webp", "publisher": {"@type": "Organization", "name": "PaintPhase", "url": "https://barakseg.github.io/paintphase-site/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to compare your painting with a reference photo", "description": "Check the placement of the features while your portrait is still a sketch. Compare three early stages with the same photo and see what changed before the shadows went in.", "mainEntityOfPage": "https://barakseg.github.io/paintphase-site/compare-painting-to-reference.html", "image": "https://barakseg.github.io/paintphase-site/assets/studies/yaara/4.jpg", "publisher": {"@type": "Organization", "name": "PaintPhase", "url": "https://barakseg.github.io/paintphase-site/"}}</script>
 </head>
 <body>
 <main><article>
   <a class="brand" href="./" aria-label="PaintPhase home"><img src="assets/mark.png" width="42" height="42" alt=""><span>Paint<b>Phase</b></span></a>
   <p class="eyebrow">Studio guide · Portrait painting</p>
   <h1>How to compare your painting with a <em>reference photo</em></h1>
-  <p>When a portrait looks almost right, it’s tempting to repaint the eyes. Before you do, check the shape of the head. A difference at the jaw can change how far apart the features appear.</p>
+  <p>Look at the ear on the right. In the first sketch it sat too high, which changed the shape of the jaw. Compare the sketch with the photo to see what was corrected before the shadows went in.</p>
   <figure>
     <div class="compare">
-          <img src="assets/art/portrait-reference-1600.webp" srcset="assets/art/portrait-reference-800.webp 800w, assets/art/portrait-reference-1600.webp 1600w" sizes="(max-width: 860px) calc(100vw - 40px), 820px" width="1600" height="1066" alt="Reference photo: a woman in profile in a pink top, in front of green grass">
-          <img class="compare-top" src="assets/art/portrait-painting-1600.webp" srcset="assets/art/portrait-painting-800.webp 800w, assets/art/portrait-painting-1600.webp 1600w" sizes="(max-width: 860px) calc(100vw - 40px), 820px" width="1600" height="1066" alt="Oil painting of the same portrait, photographed on the easel and straightened" fetchpriority="high">
-          <span class="tag tag-l">Painting</span><span class="tag tag-r">Reference</span>
-          <input type="range" id="hero-divider" min="0" max="100" value="50" aria-label="Move the divider between the painting and the reference">
-          <span class="compare-bar"></span><span class="compare-knob" aria-hidden="true">↔</span>
-        </div>
-    <figcaption>Drag the divider across the portrait. Follow the hairline, then the angle from the ear to the chin.</figcaption>
+      <img src="assets/studies/yaara/reference.jpg" width="810" height="1080" alt="Black-and-white photo of Yaara with her head tilted and one ear visible on the right.">
+      <img class="compare-top" src="assets/studies/yaara/4.jpg" width="480" height="640" alt="Revised sketch with the ear moved down and to the right, the jaw redrawn and the features outlined." fetchpriority="high">
+      <span class="tag tag-l">Study</span><span class="tag tag-r">Photo</span>
+      <input type="range" id="hero-divider" min="0" max="100" value="50" aria-label="Move the divider between the study and the reference photo">
+      <span class="compare-bar"></span><span class="compare-knob" aria-hidden="true">↔</span>
+    </div>
+    <figcaption>
+      <p class="mono">Yaara · Portrait study</p>
+      <h2>What changed in the sketch?</h2>
+      <p>Choose First lines and drag the divider across the ear. Leave it there and switch to Revised.</p>
+      <div class="stages" role="group" aria-label="Compare a stage with the photo" hidden>
+        <button type="button" aria-pressed="false" data-note="Look at the ear on the right. In the first sketch, it sits higher and closer to the centre of the face than it does in the photo.">
+          <img src="assets/studies/yaara/2.jpg" width="480" height="640" alt="First sketch of the head, with two sloping guides and an ear drawn near the lower guide." aria-hidden="true">First lines
+        </button>
+        <button type="button" aria-pressed="true">
+          <img src="assets/studies/yaara/4.jpg" width="480" height="640" alt="Revised sketch with the ear moved down and to the right, the jaw redrawn and the features outlined." aria-hidden="true">Revised
+        </button>
+        <button type="button" aria-pressed="false" data-note="Now the shadows define the shape of the face. Follow the jaw from the ear to the chin and compare it with the outline in the revised sketch.">
+          <img src="assets/studies/yaara/5.jpg" width="480" height="640" alt="The first broad shadows describe the face and the underside of the jaw." aria-hidden="true">Shadows
+        </button>
+      </div>
+      <p aria-live="polite">The ear was moved down and to the right after a check in PaintPhase. Follow the new line of the jaw from the ear to the chin.</p>
+    </figcaption>
   </figure>
-  <h2>1. Match the crop and angle</h2>
-  <p>Photograph your painting in even light. Include all four corners of the canvas and keep your camera parallel to it if you can. Crop the reference to the composition you chose. If you cropped out part of the shoulder on purpose, leave it out here too.</p>
-  <p>In PaintPhase, place the four corners on the canvas in Align. Check that the top and bottom edges match before you judge the drawing. If the whole portrait seems to lean, check the photo angle again.</p>
-  <h2>2. Check proportions against a fixed point</h2>
-  <p>Use the corner of the eye as an anchor. Imagine a vertical line through it. Where does that line meet the jaw in each image? Slide the divider back and forth across that spot. If the eye stays still and the jaw jumps, you’ve found a specific distance to check on the canvas.</p>
-  <p>Try the same check on <a href="study-raeburn.html#snap-2">the early drawing after Raeburn</a>. Choose Compare and slide across the line marking the eyes. Where does it meet the curl at the temple?</p>
-  <p>Try <a href="study-yaara.html#snap-4">the reference overlay on the early drawing of Yaara</a>. Fade the photo in and out. Check the tilt through both eyes, then the space between the nose and mouth.</p>
-  <p>If the likeness still feels off, check the distance from the nose to the upper lip. In <a href="study-sargent.html#snap-7">this portrait study after Sargent</a>, the painter moved the tip of the nose to the left. Choose Compare and see how it lines up with the mouth.</p>
-  <h2>3. Compare the large shapes of light and shadow</h2>
-  <p>Step back and squint, or try the <a href="./#lenses">Squint and Value lenses</a>. Look at the shadow under the chin. Does it join the shadow on the neck in the reference but break into two patches in your painting? Try connecting those shapes before adding detail.</p>
-  <p>If every light looks too dark, check the lighting on the easel. A phone camera can shift the values of the entire picture. Check the original painting by eye before mixing fresh paint.</p>
-  <p><a href="check-values-in-a-painting.html">Try the black-and-white portrait slider to check your values.</a></p>
-  <h2>4. Choose one edge to change</h2>
-  <p>Compare the outline of the cheek with the edge of the hair. Which one draws your attention first? If a sharp strand of hair pulls your eye away from the face, soften a short section and step back. Keep any differences that serve your painting.</p>
-  <p>Take another photo before making a second change. You can see how individual decisions add up in this <a href="sheets/portrait.html">portrait study in 15 stages</a>.</p>
+  <h2>1. Line up the canvas and the photo</h2>
+  <p>Crop the reference to match the composition you chose. Photograph your sketch in even light, keeping all four corners in view. Hold the camera parallel to the canvas if you can. In PaintPhase, mark the four corners of the canvas in Align.</p>
+  <p>If the whole head seems to lean or stretch, check the camera angle and crop before you change the drawing.</p>
+  <h2>2. Measure the spacing between features</h2>
+  <p>Check the tilt of the head first. Picture a vertical line from the tip of the nose to the upper lip. Where does it cross the lip in the photo? Where does it cross in your drawing?</p>
+  <p>Fade the photo in and out over <a href="study-yaara.html#snap-4">Yaara’s early sketch</a>, or choose Compare on <a href="study-raeburn.html#snap-2">the drawing after Raeburn</a>. If a feature seems to shift, check its distance from your starting point before moving it.</p>
+  <p>In the study after Sargent, the tip of the nose sat too far to the right. Seven seconds into <a href="./#film">the film</a>, you can see how far it was moved to the left. Then <a href="study-sargent.html#snap-7">open the revised drawing</a> and choose Compare. Where does the tip fall in relation to the centre of the upper lip?</p>
+  <h2>3. Check again when you block in the shadows</h2>
+  <p>Take another photo as soon as the big light and dark shapes are in. Compare it with the reference, then with your sketch. Has the shape of the face or the spacing of the features changed?</p>
+  <p>Squint at both images, or use the <a href="./#lenses">Squint and Value lenses</a>. Does the shadow under the chin join the shadow on the neck? If they form one shape in the photo and two in your painting, try joining them and step back.</p>
+  <p>If everything looks darker, check the canvas in even light before mixing fresh paint. The camera may have changed the exposure. <a href="check-values-in-a-painting.html">Practise comparing values in black and white</a>.</p>
+  <h2>4. Recheck the big shapes as you add detail</h2>
+  <p>Some differences are deliberate. In <a href="study-yaara.html#snap-13">Yaara against a pale background</a>, follow the edge of the hair. Switch to snap 14. The darker background lets part of that edge disappear. Where does your eye go first?</p>
+  <p>One eye was moved slightly in <a href="study-yaara.html#snap-17">the final pass on Yaara</a>. Switch back to the early sketch. How much of the likeness was already there?</p>
   <aside>
     <h2>Try it on your own painting</h2>
-    <p>Use all of PaintPhase’s tools for your first six projects free. <a href="./#pricing">See how projects are counted</a>.</p>
+    <p>Your first six projects are free. Every tool is included. <a href="./#pricing">See how projects are counted</a>.</p>
     <span class="doors"><a class="play" href="https://play.google.com/store/apps/details?id=io.github.barakseg.paintphase&amp;referrer=utm_source%3Dpaintphase_site%26utm_medium%3Dreferral%26utm_campaign%3Dpaintphase_site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="play appstore" data-devices="all" href="https://apps.apple.com/app/apple-store/id6839973935?pt=129842605&amp;ct=paintphase_site&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg><span><small>Download on the</small>App Store</span></a></span>
     <p><a href="./">Explore PaintPhase</a> · <a href="privacy.html">Privacy</a></p>
   </aside>
 </article></main>
 <script>
   const slider = document.querySelector('.compare input');
+  const stages = document.querySelector('.stages');
+  const study = document.querySelector('.compare-top');
+  const note = document.querySelector('figcaption [aria-live]');
+  const revised = note.textContent;
+  const buttons = stages.querySelectorAll('button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const thumb = button.querySelector('img');
+    study.src = thumb.src;
+    study.alt = thumb.alt;
+    buttons.forEach(other => other.setAttribute('aria-pressed', other === button));
+    note.textContent = button.dataset.note || revised;
+    if (slider.valueAsNumber < 32) slider.value = slider.defaultValue;
+    reveal();
+  }));
+  stages.hidden = false;
   function reveal() {
     const panel = slider.parentElement;
     panel.style.setProperty('--reveal', slider.value + '%');
     panel.querySelector('.tag-l').classList.toggle('off', slider.value < 32);
     panel.querySelector('.tag-r').classList.toggle('off', slider.value > 68);
-    slider.setAttribute('aria-valuetext', slider.value + '% painting, ' + (100 - slider.value) + '% reference');
+    slider.setAttribute('aria-valuetext', slider.value + '% study, ' + (100 - slider.value) + '% reference');
   }
   slider.addEventListener('input', reveal);
   reveal();

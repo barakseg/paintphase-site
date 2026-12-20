@@ -12,6 +12,9 @@
   const count = document.querySelector('[data-count]');
   const left = canvas.querySelector('.tag-l');
   const right = canvas.querySelector('.tag-r');
+  const fade = canvas.querySelector('.photo-fade');
+  const opacity = fade && fade.querySelector('input');
+  const start = document.querySelector('.strip').dataset.start;
 
   function updateDivider() {
     const value = Number(slider.value);
@@ -19,15 +22,30 @@
     canvas.querySelector('img').setAttribute('aria-hidden', value === 100);
     slider.setAttribute('aria-valuetext', value + '% ' + left.textContent + ', ' + (100 - value) + '% ' + right.textContent);
   }
+  function blend() {
+    // The study is the top layer. Both images use the same aligned crop.
+    image.style.opacity = 1 - Number(opacity.value) / 100;
+    image.setAttribute('aria-hidden', opacity.value === '100');
+    canvas.querySelector('img').setAttribute('aria-hidden', opacity.value === '0');
+    opacity.setAttribute('aria-valuetext', opacity.value + '%');
+    fade.querySelector('output').value = opacity.value + '%';
+  }
+  if (opacity) opacity.addEventListener('input', blend);
   function view(value) {
-    canvas.classList.toggle('single', value !== 50);
-    modes.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.view) === value));
-    slider.value = value;
+    const overlay = value === 'overlay';
+    canvas.classList.toggle('single', value !== '50');
+    modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.view === value));
+    if (fade) fade.hidden = !overlay;
+    slider.value = overlay ? 100 : value;
     slider.dispatchEvent(new Event('input'));
+    if (overlay) {
+      if (opacity.value === '0' || opacity.value === '100') opacity.value = opacity.defaultValue;
+      blend();
+    } else image.style.removeProperty('opacity');
   }
   slider.addEventListener('input', updateDivider);
   modes.forEach(button => button.addEventListener('click', event => {
-    view(Number(button.dataset.view));
+    view(button.dataset.view);
     if (event.detail === 0 && slider.value === '50') slider.focus({preventScroll: true});
   }));
 
@@ -43,10 +61,17 @@
     note.querySelector('h2').textContent = title;
     note.lastElementChild.textContent = link.nextElementSibling.textContent;
     status.textContent = '';
-    if (slider.value === '0') view(canvas.classList.contains('single') ? 100 : 50);
+    if (fade && !fade.hidden && opacity.value === '100') {
+      opacity.value = opacity.defaultValue;
+      blend();
+    }
+    if (slider.value === '0') view(canvas.classList.contains('single') ? '100' : '50');
   }
   function restore() {
-    select(links.find(link => location.hash === '#snap-' + link.dataset.snap) || links[links.length - 1]);
+    const link = links.find(link => location.hash === '#snap-' + link.dataset.snap)
+      || links.find(link => link.dataset.snap === start) || links[links.length - 1];
+    select(link);
+    view(fade && Number(link.dataset.snap) <= Number(start) ? 'overlay' : '100');
   }
   links.forEach((link, index) => {
     link.setAttribute('aria-label', 'Stage ' + (index + 1) + ', ' + link.querySelector('img').alt);
@@ -78,7 +103,6 @@
   });
   window.addEventListener('hashchange', restore);
   restore();
-  view(100);
   canvas.querySelector('figcaption').hidden = note.hidden = copy.hidden = false;
   document.querySelector('.strip').classList.add('interactive');
 })();

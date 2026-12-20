@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yaara · A portrait value study by Barak Segal | PaintPhase</title>
-  <meta name="description" content="See how a dark background changes the light on a face. Explore six stages of Yaara, an original portrait study by Barak Segal.">
+  <title>Yaara · Checking portrait proportions with PaintPhase</title>
+  <meta name="description" content="Overlay the reference photo on Barak Segal’s drawing of Yaara. Check the eye line and the spacing of the nose and mouth as the portrait develops.">
   <link rel="canonical" href="https://barakseg.github.io/paintphase-site/study-yaara.html">
-  <meta property="og:title" content="Yaara · A portrait value study by Barak Segal">
-  <meta property="og:description" content="See how a dark background changes the light on a face. Explore six stages of Yaara, an original portrait study by Barak Segal.">
+  <meta property="og:title" content="Yaara · Checking portrait proportions with PaintPhase">
+  <meta property="og:description" content="Fade the photo over the first lines of Barak Segal’s value study. Follow the placement of the eyes, nose and mouth through eight stages.">
   <meta property="og:url" content="https://barakseg.github.io/paintphase-site/study-yaara.html">
   <meta property="og:image" content="https://barakseg.github.io/paintphase-site/assets/studies/yaara/17.jpg">
   <link rel="icon" href="assets/favicon-v5-32.png">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="studies.css">
-  <script defer src="site.js"></script>
-  <script defer src="studies.js"></script>
+  <link rel="stylesheet" href="style.css?v=placement">
+  <link rel="stylesheet" href="studies.css?v=placement">
+  <script defer src="site.js?v=placement"></script>
+  <script defer src="studies.js?v=placement"></script>
 </head>
 <body class="dark journal">
 <header class="wrap journal-head" data-masthead>
@@ -23,39 +23,49 @@
 </header>
 <main class="wrap easel" style="--ratio:480/640">
   <div class="study-title">
-    <p class="eyebrow">Original value study</p>
+    <p class="eyebrow">Portrait proportions · Value study</p>
     <h1>Yaara</h1>
     <p>By Barak Segal · December 2026</p>
   </div>
   <figure class="canvas">
     <div class="compare" data-compare>
       <img src="assets/studies/yaara/reference.jpg" alt="Reference photograph for Yaara">
-      <img class="compare-top" src="assets/studies/yaara/17.jpg" alt="The corner of the smile">
+      <img class="compare-top" src="assets/studies/yaara/4.jpg" alt="Early drawing with the eyes, nose and mouth marked in">
       <span class="tag tag-l">Study</span><span class="tag tag-r">Photo</span>
       <input type="range" min="0" max="100" value="50" aria-label="Move the divider between the study and the reference photograph">
       <span class="compare-bar"></span><span class="compare-knob" aria-hidden="true">↔</span>
     </div>
     <figcaption hidden>
       <button type="button" data-view="100">Study</button>
-      <button type="button" data-view="50">Compare</button>
+      <button type="button" data-view="overlay">Overlay</button>
+      <button type="button" data-view="50">Split</button>
       <button type="button" data-view="0">Photo</button>
     </figcaption>
+    <div class="photo-fade" hidden>
+      <label for="study-opacity">Photo opacity</label>
+      <input id="study-opacity" type="range" min="0" max="100" value="45">
+      <output for="study-opacity">45%</output>
+    </div>
   </figure>
   <div class="study-notes">
     <div class="stage-label"><span class="mono">Painting stages</span><span data-count></span></div>
-    <ol class="strip">
-      <li><a href="assets/studies/yaara/4.jpg" data-snap="4" data-date="10 Dec · 21:34"><img src="assets/studies/yaara/4.jpg" width="480" height="640" alt="The tilt of the head"></a>
-        <p>Follow the line through the eyes. It slopes down to the right. The corners of the mouth pick up much the same angle.</p></li>
+    <ol class="strip" data-start="4">
+      <li><a href="assets/studies/yaara/2.jpg" data-snap="2" data-date="10 Dec · 21:18"><img src="assets/studies/yaara/2.jpg" width="480" height="640" alt="The tilt of the head"></a>
+        <p>Fade the photo in. Follow the sloping line across the face. Does it tilt at the same angle as the eyes in the photo?</p></li>
+      <li><a href="assets/studies/yaara/3.jpg" data-snap="3" data-date="10 Dec · 21:26"><img src="assets/studies/yaara/3.jpg" width="480" height="640" alt="Room for the features"></a>
+        <p>Start at the chin and follow the jaw up each side. Watch the space between the lower lip and the chin as you bring the photo into view.</p></li>
+      <li><a href="assets/studies/yaara/4.jpg" data-snap="4" data-date="10 Dec · 21:34"><img src="assets/studies/yaara/4.jpg" width="480" height="640" alt="Placing the features"></a>
+        <p>Slide the photo opacity back and forth. Check where the eyes sit on the sloping line. Then compare the gap between the base of the nose and the upper lip.</p></li>
       <li><a href="assets/studies/yaara/6.jpg" data-snap="6" data-date="12 Dec · 15:09"><img src="assets/studies/yaara/6.jpg" width="480" height="640" alt="Three broad values"></a>
-        <p>Squint until the features soften. Look for the dark mass of hair, the middle tone under the chin and the light running down the nose.</p></li>
-      <li><a href="assets/studies/yaara/13.jpg" data-snap="13" data-date="16 Dec · 00:16"><img src="assets/studies/yaara/13.jpg" width="480" height="640" alt="A light background"></a>
-        <p>Trace the lock of hair that crosses the temple on the left. Its dark outer edge stands out against the pale ground. Keep your eye on that edge as you move to the next stage.</p></li>
-      <li><a href="assets/studies/yaara/15.jpg" data-snap="15" data-date="19 Dec · 19:11"><img src="assets/studies/yaara/15.jpg" width="480" height="640" alt="The background goes dark"></a>
-        <p>At the crown, the hair almost disappears into the background. A few light strokes along the curl now carry the outline of the head.</p></li>
-      <li><a href="assets/studies/yaara/16.jpg" data-snap="16" data-date="19 Dec · 22:16"><img src="assets/studies/yaara/16.jpg" width="480" height="640" alt="Light against dark"></a>
-        <p>Choose Compare and slide across the hair on the right. In the photo, the dark hair stands out against the pale background. In the painting, the two merge. Where does your eye go now?</p></li>
-      <li><a href="assets/studies/yaara/17.jpg" data-snap="17" data-date="19 Dec · 23:34"><img src="assets/studies/yaara/17.jpg" width="810" height="1080" alt="The corner of the smile"></a>
-        <p>Switch between the last two stages. Follow the dark line between the lips to the corner on the right. How does that small change affect the expression?</p></li>
+        <p>The guide lines have disappeared under the first broad shadows. Fade in the photo and check whether the dark shapes around the eyes still follow the same angle.</p></li>
+      <li><a href="assets/studies/yaara/13.jpg" data-snap="13" data-date="16 Dec · 00:16"><img src="assets/studies/yaara/13.jpg" width="480" height="640" alt="The width of the mouth"></a>
+        <p>Look straight down from the inner corner of the eye on the right. Where does that vertical line meet the mouth in the study and in the photo?</p></li>
+      <li><a href="assets/studies/yaara/15.jpg" data-snap="15" data-date="19 Dec · 19:11"><img src="assets/studies/yaara/15.jpg" width="480" height="640" alt="The shape of the jaw"></a>
+        <p>Barak chose a darker background than the one in the photo. Focus on the face itself. Compare the angle of the jaw from the ear to the chin.</p></li>
+      <li><a href="assets/studies/yaara/16.jpg" data-snap="16" data-date="19 Dec · 22:16"><img src="assets/studies/yaara/16.jpg" width="480" height="640" alt="One last check"></a>
+        <p>Choose Overlay and watch the corners of the eyes as you fade in the photo. Use the bridge of the nose as a fixed point. Then move to the last snap.</p></li>
+      <li><a href="assets/studies/yaara/17.jpg" data-snap="17" data-date="19 Dec · 23:34"><img src="assets/studies/yaara/17.jpg" width="810" height="1080" alt="A small shift in one eye"></a>
+        <p>Barak moved one eye slightly in this final pass. Switch between snaps 16 and 17, then return to snap 4. How much of the likeness was already there in the drawing?</p></li>
     </ol>
     <div class="observation" aria-live="polite" aria-atomic="true" hidden>
       <p class="mono"></p><h2></h2><p></p>
@@ -70,12 +80,12 @@
 <section class="wrap studio-practice" aria-labelledby="exercise">
   <div>
     <p class="eyebrow">Try it at the easel</p>
-    <h2 id="exercise">How bright is the cheek?</h2>
-    <p>Start at the third stage and rest your eyes on the cheek just below the eye on the right. Switch to the fourth stage. The background has gone dark. Does the cheek look brighter? On your own canvas, hold a piece of dark paper beside a light passage before deciding whether to lighten the paint.</p>
+    <h2 id="exercise">Check the spacing before you paint the shadows.</h2>
+    <p>Mark the angle through both eyes. Place the base of the nose and the line of the mouth. Photograph the drawing and overlay your reference in PaintPhase. Hold your gaze on one corner of an eye as you fade the photo in. Now check the other eye, then the nose and mouth.</p>
   </div>
   <div class="studio-download">
     <h3>Try it on your painting</h3>
-    <p>Use the Value lens to see how the light on a face compares with the space around it.</p>
+    <p>Save an early snap. Check the same landmarks again as you build up the light and shadow.</p>
     <span class="doors"><a class="play play-light" href="https://play.google.com/store/apps/details?id=io.github.barakseg.paintphase&amp;referrer=utm_source%3Dpaintphase_site%26utm_medium%3Dreferral%26utm_campaign%3Dpaintphase_site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="play appstore play-light" data-devices="all" href="https://apps.apple.com/app/apple-store/id6839973935?pt=129842605&amp;ct=paintphase_site&amp;mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg><span><small>Download on the</small>App Store</span></a></span>
     <p>You get <a href="index.html#pricing">six projects for free</a>. No subscription.</p>
   </div>

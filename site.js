@@ -92,7 +92,10 @@
   // Open on the finished portrait. Playback and navigation are always manual.
   var grow = $('[data-grow]');
   if (grow) {
-    var frames = $$('[data-grow-frames] img', grow);
+    var frames = $$('[data-grow-frames] img[data-date]', grow);
+    var photo = $('.grow-photo', grow), opacity = $('#grow-opacity', grow);
+    var demo = $('[data-grow-demo]', grow);
+    var demoLabel = $('span', demo), demoPrompt = demoLabel.textContent;
     var range = $('[data-grow-range]', grow), button = $('[data-grow-play]', grow);
     var stops = $$('[data-jump]', grow), current = frames.length - 1, timer = 0;
     function loadFrame(img) {
@@ -107,6 +110,9 @@
       frames[current].hidden = true;
       current = i;
       img.hidden = false;
+      // Keep the selected drawing visible after viewing the photo alone.
+      if (opacity.value === '100') opacity.value = 45;
+      fadePhoto();
       var label = 'Snap ' + (i + 1) + ' of ' + frames.length;
       $('[data-grow-count]', grow).textContent = label;
       $('[data-grow-date]', grow).textContent = img.dataset.date;
@@ -122,6 +128,21 @@
       timer = 0;
       button.textContent = 'Play';
     }
+    function fadePhoto() {
+      photo.hidden = opacity.value === '0';
+      photo.style.opacity = Number(opacity.value) / 100;
+      frames[current].setAttribute('aria-hidden', opacity.value === '100');
+      demoLabel.textContent = current === 3 && !photo.hidden ? 'Show snap 4 without the photo' : demoPrompt;
+      $('.photo-fade output', grow).value = opacity.value + '%';
+      opacity.setAttribute('aria-valuetext', opacity.value + '%');
+    }
+    opacity.addEventListener('input', fadePhoto);
+    demo.addEventListener('click', function () {
+      pause();
+      opacity.value = current === 3 && !photo.hidden ? 0 : 45;
+      show(3);
+    });
+    demo.hidden = false;
     function play() {
       frames.forEach(loadFrame);
       if (current === frames.length - 1) show(0);

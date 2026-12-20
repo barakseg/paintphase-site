@@ -16,6 +16,9 @@
 .canvas .compare { aspect-ratio: var(--ratio); border-radius: 3px; background: #161418; box-shadow: 0 20px 42px -12px #000a; }
 .canvas.single :is(.compare-knob,.compare-bar,.tag,.compare input) { display: none; }
 .canvas figcaption:not([hidden]) { position: relative; display: flex; padding: 4px; background: #17131ad9; border-radius: 40px; margin: 20px auto 0; width: min(100%, 344px); }
+.canvas .photo-fade { margin: 8px auto 0; max-width: 344px; }
+.canvas:has(.photo-fade) { width: min(100%, max(370px, 61svh) * (var(--ratio))); }
+.canvas:has(.photo-fade[hidden]) { padding-bottom: 48px; }
 .journal button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; font: 600 14px var(--sans); min-height: 44px; }
 .canvas button { flex: 1; border-radius: 30px; }
 .canvas button[aria-pressed=true] { background: var(--ink); color: var(--dark); }
@@ -25,6 +28,10 @@
 .strip { list-style: none; padding: 0; margin-block: 14px 32px; }
 .strip:not(.interactive) img { width: 120px; margin-top: 16px; }
 .strip.interactive { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(8px, 1vw, 14px); }
+@media (max-width: 440px), (min-width: 801px) and (max-width: 970px) {
+  .strip.interactive[data-start] { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .strip.interactive[data-start] img { aspect-ratio: 1; object-fit: cover; }
+}
 .interactive li p { display: none; }
 .strip a { display: block; border-radius: 3px; }
 .strip img { width: 100%; border-radius: inherit; }
@@ -57,6 +64,7 @@
   .study-title .eyebrow { margin-bottom: 4px; }
   .study-title p:last-child { margin-top: 6px; font-size: 13px; }
   .canvas { grid-area: auto; width: min(100%, max(330px, 49svh) * (var(--ratio))); }
+  .canvas:has(.photo-fade) { width: min(100%, max(330px, 44svh) * (var(--ratio))); }
   .canvas figcaption:not([hidden]) { margin-top: 14px; }
   .canvas button { font-size: 13px; }
   .strip { margin-bottom: 24px; }

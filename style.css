@@ -150,7 +150,7 @@ html:not(.js) .masthead { background: var(--paper); }
 .grow-art img[hidden] { display: none; }
 .grow-photo { position: absolute; inset: 0; pointer-events: none; }
 .grow-panel { grid-column: 2; max-width: 460px; }
-.grow-stops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.grow-stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(8px, 1vw, 12px); }
 .grow button { padding: 0; border: 0; cursor: pointer; }
 .grow .grow-demo:not([hidden]) {
   display: inline-flex;
